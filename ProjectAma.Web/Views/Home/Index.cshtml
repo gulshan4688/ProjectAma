@@ -1,8 +1,59 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Dashboard";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<header class="page-head">
+    <div>
+        <h1 class="page-title">Shivam Badashah</h1>
+        <p class="page-lead">Phase 1 skeleton. Real data arrives in Phase 2.</p>
+    </div>
+</header>
+
+<section class="section" aria-labelledby="progressTitle">
+    <div class="frame">
+        <div class="frame-head">
+            <h2 class="frame-title" id="progressTitle">Progress</h2>
+            <span class="frame-meta">All time</span>
+        </div>
+        <div class="surface">
+            <div class="row g-0 stat-strip">
+                <div class="col-12 col-md-4">
+                    <div class="stat"><span class="stat-value">0 / 252</span><span class="stat-label">Questions solved</span></div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="stat"><span class="stat-value">Day 1</span><span class="stat-label">of 90</span></div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="stat"><span class="stat-value">0</span><span class="stat-label">Revisions due</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" aria-labelledby="todayTitle">
+    <div class="section-head">
+        <h2 class="section-title" id="todayTitle">Today</h2>
+        <a class="btn-ghost btn-sm-x" asp-controller="Plan" asp-action="Index">Open plan</a>
+    </div>
+    <div class="frame">
+        <div class="surface table-scroll">
+            <table class="data-table">
+                <caption class="visually-hidden">Questions scheduled for today</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Question</th>
+                        <th scope="col">Topic</th>
+                        <th scope="col">Difficulty</th>
+                        <th scope="col">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td colspan="4" class="empty-cell">Nothing here yet.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>

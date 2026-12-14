@@ -1,4 +1,23 @@
-﻿// Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
-// for details on configuring this project to bundle and minify static web assets.
+﻿// ProjectAma: site-wide scripts
 
-// Write your JavaScript code.
+// Theme toggle: switch between dark and light, remember the choice,
+// and keep Bootstrap's own theme attribute (data-bs-theme) in step.
+(function () {
+    const root = document.documentElement;
+    const button = document.getElementById('themeToggle');
+    if (!button) return;
+
+    function apply(theme) {
+        root.dataset.theme = theme;
+        root.dataset.bsTheme = theme;
+        button.setAttribute('aria-label', theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+    }
+
+    apply(root.dataset.theme === 'light' ? 'light' : 'dark');
+
+    button.addEventListener('click', () => {
+        const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+        apply(next);
+        try { localStorage.setItem('dsa-theme', next); } catch (e) { }
+    });
+})();

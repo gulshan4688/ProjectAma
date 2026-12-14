@@ -1,0 +1,27 @@
+﻿@{
+    // Which controller is handling this request? Used to mark the active link.
+    var current = ViewContext.RouteData.Values["controller"]?.ToString();
+
+    // One list drives the whole menu: group label, then (link text, controller) pairs.
+    var groups = new[]
+    {
+        new { Label = "Prep",    Links = new[] { ("Dashboard", "Home"), ("90-Day Plan", "Plan"), ("Questions", "Questions"), ("Revision", "Revision") } },
+        new { Label = "Browse",  Links = new[] { ("Companies", "Companies"), ("Topics", "Topics") } },
+        new { Label = "Account", Links = new[] { ("Settings", "Settings") } }
+    };
+}
+<nav class="sidebar" aria-label="Main">
+    @foreach (var group in groups)
+    {
+        <div class="side-group">
+            <span class="side-label">@group.Label</span>
+            @foreach (var (text, controller) in group.Links)
+            {
+                var isActive = current == controller;
+                <a class="side-link @(isActive ? "is-active" : null)"
+                   asp-controller="@controller" asp-action="Index"
+                   aria-current="@(isActive ? "page" : null)">@text</a>
+            }
+        </div>
+    }
+</nav>

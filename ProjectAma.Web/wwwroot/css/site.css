@@ -1,31 +1,625 @@
-html {
-  font-size: 14px;
+﻿/* =========================================================
+   ProjectAma · DSA Mastery: site styles
+   Design language adapted from React Bits (reactbits.dev):
+   dark plum surfaces, quiet "ghost" panels with a 1px inset
+   highlight, Geist type with tight tracking, purple used only
+   for state (active link, focus, primary action).
+   Bootstrap 5.3 supplies the grid, utilities and offcanvas.
+   ========================================================= */
+
+/* ---------- 1. Design tokens ---------- */
+:root {
+    --bg-body: #0a0a0a; /* was #120f17 (plum) → neutral black */
+    --bg-card: #141414; /* was #1b1722 */
+    --border: #262626; /* was #2f293a */
+    --accent: #a855f7; /* purple accent kept */
+    --accent-text: #cf9dff;
+    --accent-muted: #b497cf;
+    --accent-soft: rgba(168, 85, 247, 0.16);
+    --text-primary: #ffffff;
+    --text-secondary: #f5f5f5;
+    --text-muted: #a3a3a3; /* was #aaaaaa → neutral grey */
+    --text-dimmed: #8f8f8f; /* was #a1a1aa (bluish grey) */
+    --ghost: rgba(255, 255, 255, 0.07);
+    --ghost-hover: rgba(255, 255, 255, 0.12);
+    --ghost-track: rgba(255, 255, 255, 0.04);
+    --ghost-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    --shell-panel: rgba(10, 10, 10, 0.78); /* was rgba(18, 15, 23, 0.78) */
+    --shell-border: rgba(255, 255, 255, 0.07);
+    --inset-border: rgba(255, 255, 255, 0.055);
+    --inset-divider: rgba(255, 255, 255, 0.045);
+    --row-hover: rgba(255, 255, 255, 0.022);
+    --radius-sm: 10px;
+    --radius-lg: 14px;
+    --radius-xl: 16px;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --t-fast: 150ms var(--ease-out);
+    --t-base: 200ms var(--ease-out);
+    --t-press: 120ms var(--ease-out);
+    --topbar-h: 56px;
+    --topbar-gap: 12px;
+    --sidebar-w: 240px;
+    --content-max: 1000px;
+    --font-sans: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color-scheme: dark;
+}
+
+    :root[data-theme="light"] {
+        --bg-body: #ffffff;
+        --bg-card: #ffffff;
+        --border: #e7e7e9;
+        --accent: #8f36e8;
+        --accent-text: #7b2cbf;
+        --accent-muted: #8a719d;
+        --accent-soft: rgba(143, 54, 232, 0.1);
+        --text-primary: #18181b;
+        --text-secondary: #2f2f33;
+        --text-muted: #52525b;
+        --text-dimmed: #71717a;
+        --ghost: rgba(24, 24, 27, 0.07);
+        --ghost-hover: rgba(24, 24, 27, 0.11);
+        --ghost-track: #fafafa;
+        --ghost-highlight: none;
+        --shell-panel: rgba(255, 255, 255, 0.86);
+        --shell-border: rgba(24, 24, 27, 0.09);
+        --inset-border: rgba(24, 24, 27, 0.12);
+        --inset-divider: rgba(24, 24, 27, 0.08);
+        --row-hover: rgba(24, 24, 27, 0.035);
+        color-scheme: light;
+    }
+
+/* ---------- 2. Bootstrap bridge: point Bootstrap at our tokens ---------- */
+:root {
+    --bs-body-bg: var(--bg-body);
+    --bs-body-color: var(--text-muted);
+    --bs-body-font-family: var(--font-sans);
+    --bs-body-font-size: 0.9375rem;
+    --bs-body-line-height: 1.6;
+    --bs-emphasis-color: var(--text-primary);
+    --bs-heading-color: var(--text-primary);
+    --bs-border-color: var(--border);
+    --bs-font-monospace: var(--font-mono);
+}
+
+/* ---------- 3. Base ---------- */
+body {
+    min-height: 100vh;
+    background: var(--bg-body);
+    color: var(--text-muted);
+    font-feature-settings: "ss01";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+::selection {
+    background: rgba(168, 85, 247, 0.42);
+    color: #fff;
+}
+
+:root[data-theme="light"] ::selection {
+    background: rgba(143, 54, 232, 0.22);
+    color: var(--text-primary);
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 16px;
+    z-index: 2000;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: var(--bg-card);
+    color: var(--text-primary);
+}
+
+    .skip-link:focus {
+        top: 16px;
+    }
+
+/* ---------- 4. Top bar (floating glass bar) ---------- */
+.topbar {
+    position: fixed;
+    top: var(--topbar-gap);
+    left: 0;
+    right: 0;
+    z-index: 1030;
+    padding: 0 16px;
+    pointer-events: none;
+}
+
+.topbar-inner {
+    max-width: 1300px;
+    height: var(--topbar-h);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 8px 0 16px;
+    border: 1px solid var(--shell-border);
+    border-radius: var(--radius-lg);
+    background: var(--shell-panel);
+    backdrop-filter: blur(24px) saturate(1.4);
+    -webkit-backdrop-filter: blur(24px) saturate(1.4);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.28), inset 0 0.5px 0 rgba(255, 255, 255, 0.08);
+    pointer-events: auto;
+}
+
+:root[data-theme="light"] .topbar-inner {
+    box-shadow: none;
+}
+
+.brand {
+    color: var(--text-primary);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+}
+
+.brand-divider {
+    color: var(--text-dimmed);
+    font-weight: 300;
+    margin: 0 2px;
+}
+
+.brand-tag {
+    color: var(--text-dimmed);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.icon-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: background-color var(--t-base), color var(--t-base), transform var(--t-press);
+}
+
+    .icon-btn:hover {
+        background: var(--ghost);
+        color: var(--text-primary);
+    }
+
+    .icon-btn:active {
+        transform: scale(0.94);
+    }
+
+    .icon-btn svg {
+        width: 18px;
+        height: 18px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+/* Show the icon for the current theme */
+.icon-sun {
+    display: none;
+}
+
+:root[data-theme="light"] .icon-sun {
+    display: block;
+}
+
+:root[data-theme="light"] .icon-moon {
+    display: none;
+}
+
+/* ---------- 5. Page shell: sidebar rail + content ---------- */
+.shell {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: calc(var(--topbar-h) + var(--topbar-gap) + 28px) 16px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 48px;
+}
+
+.sidebar-rail {
+    position: sticky;
+    top: calc(var(--topbar-h) + var(--topbar-gap) + 28px);
+    flex: 0 0 var(--sidebar-w);
+    width: var(--sidebar-w);
+}
+
+.content {
+    flex: 1;
+    min-width: 0;
+    max-width: var(--content-max);
+    padding-bottom: 96px;
+    animation: page-in 280ms var(--ease-out) both;
+}
+
+@keyframes page-in {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+}
+
+/* ---------- 6. Sidebar navigation ---------- */
+.sidebar-rail .sidebar {
+    max-height: calc(100vh - var(--topbar-h) - var(--topbar-gap) - 56px);
+    overflow-y: auto;
+    scrollbar-width: none;
+    padding: 18px 14px 20px;
+    border: 1px solid var(--shell-border);
+    border-radius: var(--radius-xl);
+    background: var(--shell-panel);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.side-group + .side-group {
+    margin-top: 22px;
+}
+
+.side-label {
+    display: block;
+    margin-bottom: 6px;
+    padding: 0 10px;
+    color: color-mix(in srgb, var(--text-muted) 64%, transparent);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: -0.2px;
+    user-select: none;
+}
+
+.side-link {
+    display: flex;
+    align-items: center;
+    height: 32px;
+    padding: 0 10px;
+    border-radius: 8px;
+    color: var(--text-secondary);
+    font-size: 13.5px;
+    font-weight: 400;
+    transition: color var(--t-base), transform var(--t-base), background-color var(--t-base);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .side-link:hover {
+        color: var(--accent-muted);
+        transform: translateX(2px);
+    }
+}
+
+.side-link.is-active {
+    color: var(--accent-text);
+    font-weight: 500;
+    background: var(--ghost-track);
+}
+
+/* Mobile drawer (Bootstrap offcanvas) */
+.nav-drawer.offcanvas {
+    --bs-offcanvas-width: 288px;
+    --bs-offcanvas-bg: var(--bg-body);
+    --bs-offcanvas-border-color: var(--shell-border);
+}
+
+.nav-drawer .offcanvas-header {
+    padding: 18px 20px 10px;
+}
+
+.nav-drawer .offcanvas-body {
+    padding: 10px 10px 24px;
+}
+
+/* ---------- 7. Page header & sections ---------- */
+.page-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px 24px;
+}
+
+.page-title {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: clamp(2rem, 1.5rem + 2.2vw, 2.75rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+}
+
+.page-lead {
+    max-width: 60ch;
+    margin: 14px 0 0;
+    color: var(--text-secondary);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    letter-spacing: -0.01em;
+}
+
+.section {
+    margin-top: 48px;
+}
+
+.section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.section-title {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.375rem);
+    font-weight: 650;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.prose p {
+    max-width: 64ch;
+    margin: 0 0 1.1rem;
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+    line-height: 1.7;
+}
+
+.prose strong {
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.text-dim {
+    color: var(--text-dimmed);
+}
+
+/* ---------- 8. Buttons ---------- */
+.btn-ghost,
+.btn-solid {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    height: 40px;
+    padding: 0 16px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color var(--t-base), border-color var(--t-base), transform var(--t-press);
+}
+
+.btn-ghost {
+    background: var(--ghost);
+    box-shadow: var(--ghost-highlight);
+    color: var(--text-primary);
+}
+
+    .btn-ghost:hover {
+        background: var(--ghost-hover);
+        color: var(--text-primary);
+    }
+
+:root[data-theme="light"] .btn-ghost {
+    border-color: var(--border);
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(24, 24, 27, 0.06);
+}
+
+    :root[data-theme="light"] .btn-ghost:hover {
+        background: #f8f8f9;
+    }
+
+.btn-solid {
+    background: var(--accent);
+    color: #fff;
+}
+
+    .btn-solid:hover {
+        background: color-mix(in srgb, var(--accent) 88%, #fff);
+        color: #fff;
+    }
+
+    .btn-ghost:active,
+    .btn-solid:active {
+        transform: scale(0.98);
+    }
+
+.btn-sm-x {
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 9px;
+    font-size: 12.5px;
+}
+
+/* ---------- 9. Frame + inset surface (the main container) ---------- */
+.frame {
+    padding: 4px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-lg);
+    background: var(--ghost-track);
+    box-shadow: var(--ghost-highlight);
+}
+
+:root[data-theme="light"] .frame {
+    border-color: var(--border);
+}
+
+.frame-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 9px 12px 11px;
+}
+
+.frame-title {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.frame-meta {
+    color: var(--text-dimmed);
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.surface {
+    overflow: hidden;
+    border: 1px solid var(--inset-border);
+    border-radius: calc(var(--radius-lg) - 5px);
+    background: var(--bg-body);
+}
+
+/* ---------- 10. Stat strip ---------- */
+.stat {
+    height: 100%;
+    padding: 18px 20px;
+}
+
+.stat-value {
+    display: block;
+    color: var(--text-primary);
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+    display: block;
+    margin-top: 6px;
+    color: var(--text-dimmed);
+    font-size: 0.8125rem;
+}
+
+.stat-strip > * + * {
+    border-top: 1px solid var(--inset-divider);
 }
 
 @media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
+    .stat-strip > * + * {
+        border-top: 0;
+        border-left: 1px solid var(--inset-divider);
+    }
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+/* ---------- 11. Data table ---------- */
+.table-scroll {
+    overflow-x: auto;
 }
 
-html {
-  position: relative;
-  min-height: 100%;
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
 }
 
-body {
-  margin-bottom: 60px;
+/* Add to tables with many columns: they scroll sideways on phones instead of squashing */
+.data-table-wide {
+    min-width: 640px;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+.data-table thead th {
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid var(--inset-border);
+    color: var(--text-dimmed);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-align: left;
+    white-space: nowrap;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+.data-table tbody tr {
+    transition: background-color var(--t-fast);
+}
+
+    .data-table tbody tr:hover {
+        background: var(--row-hover);
+    }
+
+.data-table tbody td {
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid var(--inset-divider);
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+    vertical-align: middle;
+}
+
+.data-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.data-table .empty-cell {
+    padding: 2.25rem 1rem;
+    color: var(--text-dimmed);
+    text-align: center;
+}
+
+/* ---------- 12. Small pieces ---------- */
+.code-inline {
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: var(--ghost);
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+}
+
+/* ---------- 13. Responsive ---------- */
+@media (max-width: 991.98px) {
+    .shell {
+        padding-top: calc(var(--topbar-h) + var(--topbar-gap) + 24px);
+    }
+}
+
+@media (max-width: 575.98px) {
+    .topbar {
+        padding: 0 10px;
+    }
+
+    .shell {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .section {
+        margin-top: 36px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
 }
