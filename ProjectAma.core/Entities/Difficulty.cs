@@ -4,12 +4,12 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ProjectAma.core.Entities
+namespace ProjectAma.core.Entities;
+
+public enum Difficulty
 {
-    public enum Difficulty
-    {
-        Easy = 1,
-        Medium = 2,
-        Hard = 3
-    }
+    Easy = 1,
+    Medium = 2,
+    Hard = 3,
+    Theory = 4
 }

@@ -21,5 +21,8 @@ public class Question
 
     public int TopicId { get; set; } 
 
-    public Topic? Topic { get; set; } = null;
+    public Topic Topic { get; set; } = null!;
+
+    public ICollection<Company> Companies { get; set; } = [];
+
 }
