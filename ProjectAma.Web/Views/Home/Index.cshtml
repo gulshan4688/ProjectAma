@@ -1,11 +1,12 @@
-﻿@{
+﻿@model DashboardViewModel
+@* @{
     ViewData["Title"] = "Dashboard";
-}
+} *@
 
 <header class="page-head">
     <div>
-        <h1 class="page-title">Shivam Badashah</h1>
-        <p class="page-lead">Phase 1 skeleton. Real data arrives in Phase 2.</p>
+        <h1 class="page-title">Just Do It </h1>
+        <p class="page-lead">1 DSA question a day keeps service companies away</p>
     </div>
 </header>
 
@@ -18,7 +19,7 @@
         <div class="surface">
             <div class="row g-0 stat-strip">
                 <div class="col-12 col-md-4">
-                    <div class="stat"><span class="stat-value">0 / 252</span><span class="stat-label">Questions solved</span></div>
+                    <div class="stat"><span class="stat-value">0 / @Model.PlannedCount</span><span class="stat-label">Questions solved</span></div>
                 </div>
                 <div class="col-12 col-md-4">
                     <div class="stat"><span class="stat-value">Day 1</span><span class="stat-label">of 90</span></div>
@@ -49,9 +50,15 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td colspan="4" class="empty-cell">Nothing here yet.</td>
-                    </tr>
+                    @foreach (var q in Model.TodayQuestions)
+                    {
+                        <tr>
+                            <td><a href="@q.Url" target="_blank" rel="noopener">@q.Title</a></td>
+                            <td>@q.Topic.Name</td>
+                            <td>@q.Difficulty</td>
+                            <td>Not started</td>
+                        </tr>
+                    }
                 </tbody>
             </table>
         </div>

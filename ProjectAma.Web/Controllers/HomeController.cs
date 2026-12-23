@@ -1,23 +1,29 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using ProjectAma.Web.Models;
+using Microsoft.EntityFrameworkCore;
+using ProjectAma.Infrastructure.Data;
 
 namespace ProjectAma.Web.Controllers
 {
-    public class HomeController : Controller
+    public class HomeController(AppDbContext db) : Controller
     {
-        private readonly ILogger<HomeController> _logger;
 
-        public HomeController(ILogger<HomeController> logger)
+        public async Task<IActionResult> Index()
         {
-            _logger = logger;
+            var model = new DashboardViewModel
+            {
+                PlannedCount = await db.Questions.CountAsync(q => q.PlanOrder != null),
+                TodayQuestions = await db.Questions
+                    .Include(q => q.Topic)
+                    .Where(q => q.PlanOrder >= 1 && q.PlanOrder <= 4)
+                    .OrderBy(q => q.PlanOrder)
+                    .ToListAsync()
+            };
+
+            return View(model);
         }
 
-        public IActionResult Index()
-        {
-            return View();
-        }
-               
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()
         {
