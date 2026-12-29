@@ -1,6 +1,8 @@
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using ProjectAma.Infrastructure.Data;
-using ProjectAma.Infrastructure.Data.Seed; // by me WTH of claude
+using ProjectAma.Infrastructure.Data.Seed;
+using ProjectAma.Infrastructure.Identity; // by me WTH of claude
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -11,6 +13,14 @@ builder.Services.AddControllersWithViews();  // by me WTH of claude
 // by me WTH of claude
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+// by me WTH of claude
+builder.Services.AddIdentity<AppUser, IdentityRole>(options =>
+{
+    options.User.RequireUniqueEmail = true;
+    options.Password.RequiredLength = 8;
+    options.Password.RequireNonAlphanumeric = false;
+}).AddEntityFrameworkStores<AppDbContext>();
 
 
 var app = builder.Build();
@@ -32,6 +42,8 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseRouting();
+
+app.UseAuthentication(); // by me WTH of claude
 
 app.UseAuthorization();
 
