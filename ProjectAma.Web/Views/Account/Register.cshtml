@@ -1,0 +1,61 @@
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Create account";
+}
+
+<header class="page-head">
+    <div>
+        <h1 class="page-title">Create account</h1>
+        <p class="page-lead">Your plan, progress and revisions are saved under your own login.</p>
+    </div>
+</header>
+
+<section class="section form-narrow">
+    <div class="frame">
+        <div class="surface">
+            <form asp-action="Register" method="post" class="form-body">
+                <div asp-validation-summary="ModelOnly"></div>
+
+                <fieldset class="field level-radio">
+                    <legend>Where are you now?</legend>
+                    <div>
+                    @foreach (var level in Enum.GetValues<Level>())
+                    {
+                        <label>
+                            <input type="radio" name="Level" value="@level" checked="@(Model.Level == level)" />
+                            <span><strong>@level.Title()</strong> @level.Description()</span>
+                        </label>
+                    }
+                    </div>
+                    <span asp-validation-for="Level"></span>
+                </fieldset>
+
+                <div class="field">
+                    <label asp-for="Email"></label>
+                    <input asp-for="Email" autocomplete="username" />
+                    <span asp-validation-for="Email"></span>
+                </div>
+
+                <div class="field">
+                    <label asp-for="Password"></label>
+                    <input asp-for="Password" autocomplete="new-password" aria-describedby="passwordHint" />
+                    <span class="hint" id="passwordHint">8 or more characters, with a capital letter, a small letter and a number.</span>
+                    <span asp-validation-for="Password"></span>
+                </div>
+
+                <div class="field">
+                    <label asp-for="ConfirmPassword"></label>
+                    <input asp-for="ConfirmPassword" autocomplete="new-password" />
+                    <span asp-validation-for="ConfirmPassword"></span>
+                </div>
+
+                <button type="submit" class="btn-solid">Create account</button>
+                <p class="form-note">Already have an account? <a asp-action="Login">Log in</a></p>
+            </form>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

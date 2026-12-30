@@ -1,0 +1,44 @@
+@model ImportResult?
+@{
+    ViewData["Title"] = "Import";
+}
+
+<header class="page-head">
+    <div>
+        <h1 class="page-title">Import</h1>
+        <p class="page-lead">Bring your progress over from the old app. Import two files, one after the other: Export JSON, then the topic bank.</p>
+    </div>
+</header>
+
+@if (Model is { Succeeded: false })
+{
+    <p class="notice is-error" role="alert">@Model.Error</p>
+}
+else if (Model is not null)
+{
+    <div class="notice" role="status">
+        <p class="mb-0">
+            Imported @Model.Questions questions with progress, @Model.Revisions new revisions and @Model.TopicMarks topic marks.
+            @Model.OwnQuestions of your own questions were added.
+        </p>
+        @foreach (var note in Model.Notes)
+        {
+            <p class="mb-0 mt-2">@note</p>
+        }
+    </div>
+}
+
+<section class="section form-narrow">
+    <div class="frame">
+        <div class="surface">
+            <form asp-action="Index" method="post" enctype="multipart/form-data" class="form-body">
+                <div class="field">
+                    <label for="file">JSON file</label>
+                    <input type="file" id="file" name="file" accept=".json,application/json" required />
+                    <span class="hint">For a question that is in the file, the file's progress and notes replace what is here. Nothing is deleted.</span>
+                </div>
+                <button type="submit" class="btn-solid">Import</button>
+            </form>
+        </div>
+    </div>
+</section>

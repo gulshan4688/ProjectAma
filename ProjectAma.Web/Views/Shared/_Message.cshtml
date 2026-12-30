@@ -1,0 +1,9 @@
+@* One-time messages set with TempData before a redirect. *@
+@if (TempData["Message"] is string message)
+{
+    <p class="notice" role="status">@message</p>
+}
+@if (TempData["Error"] is string error)
+{
+    <p class="notice is-error" role="alert">@error</p>
+}

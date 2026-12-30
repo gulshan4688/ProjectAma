@@ -1,0 +1,138 @@
+@model Dashboard
+@{
+    var gap = Model.PlanSolved - Model.Expected;
+    var pace = Model.CurrentDay < 1 ? "Not started yet"
+        : gap > 0 ? $"{gap} ahead of the plan"
+        : gap < 0 ? $"{-gap} behind the plan"
+        : "On pace";
+
+    var day = Model.CurrentDay < 1 ? "Not started"
+        : Model.CurrentDay > PlanSchedule.TotalDays ? "Finished"
+        : $"Day {Model.CurrentDay}";
+}
+
+<section class="section" aria-labelledby="progressTitle">
+    <div class="frame">
+        <div class="frame-head">
+            <h2 class="frame-title" id="progressTitle">Progress</h2>
+            <span class="frame-meta">@pace</span>
+        </div>
+        <div class="surface">
+            <div class="row g-0 stat-strip">
+                <div class="col-6 col-md-3">
+                    <div class="stat"><span class="stat-value"><span data-count>@Model.PlanSolved</span> / @Model.PlanTotal</span><span class="stat-label">Plan questions solved</span></div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat"><span class="stat-value">@day</span><span class="stat-label">of @PlanSchedule.TotalDays</span></div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat"><a asp-controller="Revision" asp-action="Index"><span class="stat-value" data-count>@Model.RevisionsDue</span><span class="stat-label">Revisions due</span></a></div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat"><span class="stat-value" data-count>@Model.Streak</span><span class="stat-label">Day streak</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="dash">
+<div>
+<section class="section" aria-labelledby="todayTitle">
+    <div class="section-head">
+        <h2 class="section-title" id="todayTitle">@(Model.CurrentDay < 1 ? "First day" : "Today")</h2>
+        <a class="btn-ghost btn-sm-x" asp-controller="Plan" asp-action="Index">Open plan</a>
+    </div>
+    @if (Model.PlanToday is null)
+    {
+        <p>The 90 days are over. Keep clearing the revisions and go back to anything below “Did By Myself”.</p>
+    }
+    else if (Model.PlanToday.Questions.Count == 0)
+    {
+        <p>
+            @(Model.PlanToday.Role switch
+            {
+                DayRole.Fundamentals => "Monday: revise the fundamentals of this week's topics. The list is in the plan.",
+                DayRole.WeeklyRevision => "Sunday: recall this week's questions without looking at the code.",
+                DayRole.FinalReview => "Last day: clear the overdue revisions, then try your weakest questions again.",
+                _ => "No new questions today. Finish what is unsolved, or clear the due revisions."
+            })
+        </p>
+    }
+    else
+    {
+        <div class="frame">
+            <div class="surface">
+                <partial name="_QuestionList" model="Model.PlanToday.Questions" />
+            </div>
+        </div>
+    }
+</section>
+
+<section class="section" aria-labelledby="topicTitle">
+    <div class="section-head">
+        <h2 class="section-title" id="topicTitle">Plan by topic</h2>
+        <span class="frame-meta">Level: @Model.Level.Title()</span>
+    </div>
+    <div class="frame">
+        <div class="surface bar-list bar-list-2">
+            @foreach (var topic in Model.Topics)
+            {
+                <div>
+                    <span class="bar-label">@topic.Topic</span>
+                    <span class="bar-value">@topic.Solved / @topic.Total</span>
+                    <span class="bar"><i style="width:@(topic.Solved * 100 / topic.Total)%"></i></span>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+</div>
+
+<div>
+<section class="section" aria-labelledby="targetTitle">
+    <div class="section-head">
+        <h2 class="section-title" id="targetTitle">Targets</h2>
+        <a class="btn-ghost btn-sm-x" asp-controller="Settings" asp-action="Index">Change targets</a>
+    </div>
+    <div class="row g-3">
+        @foreach (var (title, targets) in new[] { ("Today", Model.Today), ("This week", Model.Week) })
+        {
+            <div class="col-12 col-md-6 col-dash">
+                <div class="frame">
+                    <div class="frame-head"><h3 class="frame-title">@title</h3></div>
+                    <div class="surface bar-list">
+                        @foreach (var target in targets)
+                        {
+                            <div>
+                                <span class="bar-label">@target.Label</span>
+                                <span class="bar-value">@target.Done@(target.Goal > 0 ? $" / {target.Goal}" : "")</span>
+                                <span class="bar"><i style="width:@target.Percent%"></i></span>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+<section class="section" aria-labelledby="masteryTitle">
+    <div class="section-head">
+        <h2 class="section-title" id="masteryTitle">Mastery</h2>
+    </div>
+    <div class="frame">
+        <div class="surface bar-list">
+            @foreach (var stage in Model.Mastery)
+            {
+                <div>
+                    <span class="bar-label">@stage.Topic</span>
+                    <span class="bar-value">@stage.Solved / @stage.Total</span>
+                    <span class="bar"><i style="width:@(stage.Total == 0 ? 0 : stage.Solved * 100 / stage.Total)%"></i></span>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+</div>
+</div>

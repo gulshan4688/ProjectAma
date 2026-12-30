@@ -1,0 +1,97 @@
+@model PlanWeek
+@{
+    ViewData["Title"] = "90-Day Plan";
+}
+
+<header class="page-head">
+    <div>
+        <h1 class="page-title">90-Day Plan</h1>
+        <p class="page-lead">Monday prepares the week’s topic, Tuesday to Saturday solve @PlanSchedule.QuestionsPerDay(Model.Level) questions a day, Sunday revises the week.</p>
+        <p class="q-meta q-meta-lg"><span>Level: @Model.Level.Title()</span><a asp-controller="Settings" asp-action="Index">Change level</a></p>
+    </div>
+</header>
+
+<nav class="week-nav section" aria-label="Weeks">
+    @foreach (var week in Model.AllWeeks)
+    {
+        var isOpen = week.Week == Model.Week;
+        <a asp-action="Index" asp-route-week="@week.Week" class="@(isOpen ? "is-active" : null)" aria-current="@(isOpen ? "page" : null)">
+            <span>Week @week.Week</span>
+            <small>@week.Solved / @week.Total</small>
+        </a>
+    }
+</nav>
+
+<div class="section-head mt-4">
+    <h2 class="section-title">Week @Model.Week</h2>
+    <span class="frame-meta">@Model.From.Text() to @Model.To.Text()</span>
+</div>
+
+<div class="plan-days">
+@foreach (var day in Model.Days)
+{
+    <section class="frame plan-day @(day.IsToday ? "is-today" : null)" id="day-@day.Day">
+        <div class="frame-head">
+            <h3 class="frame-title">
+                <span class="text-nowrap">Day @day.Day,</span> <span class="text-nowrap">@day.Date.Text()</span>
+                <span class="frame-meta">
+                    @(day.Role switch
+                    {
+                        DayRole.Fundamentals => "Fundamentals",
+                        DayRole.WeeklyRevision => "Weekly revision",
+                        DayRole.FinalReview => "Final review",
+                        _ => "Solve"
+                    })
+                </span>
+                @if (day.IsToday)
+                {
+                    <span class="tag">Today</span>
+                }
+            </h3>
+            <form asp-action="DayDone" method="post">
+                <input type="hidden" name="day" value="@day.Day" />
+                <input type="hidden" name="week" value="@Model.Week" />
+                <button type="submit" class="btn-ghost btn-sm-x" aria-pressed="@(day.IsDone ? "true" : "false")">@(day.IsDone ? "Done ✓" : "Mark done")</button>
+            </form>
+        </div>
+        <div class="surface">
+            @if (day.Role == DayRole.Fundamentals)
+            {
+                <div class="day-note">
+                    @if (Model.Topics.Count == 0)
+                    {
+                        <p>No new topics this week.</p>
+                    }
+                    else
+                    {
+                        <p>Revise before this week's questions:</p>
+                        <ul>
+                            @foreach (var topic in Model.Topics)
+                            {
+                                <li><strong>@topic</strong>: @TopicTips.For(topic)</li>
+                            }
+                        </ul>
+                    }
+                </div>
+            }
+            else if (day.Role == DayRole.WeeklyRevision)
+            {
+                <div class="day-note"><p>Recall each approach from this week without code, say its complexity aloud, and solve again anything below “Solo”.</p></div>
+            }
+            else if (day.Role == DayRole.FinalReview)
+            {
+                <div class="day-note"><p>Clear the overdue revisions, then try your weakest questions again.</p></div>
+            }
+            else if (day.Questions.Count == 0)
+            {
+                <div class="day-note"><p>Catch-up day: no new questions.</p></div>
+            }
+
+            @if (day.Questions.Count > 0)
+            {
+                <partial name="_QuestionList" model="day.Questions" />
+            }
+        </div>
+    </section>
+}
+</div>

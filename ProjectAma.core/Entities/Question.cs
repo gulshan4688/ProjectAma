@@ -1,4 +1,4 @@
-﻿namespace ProjectAma.core.Entities;
+namespace ProjectAma.core.Entities;
 
 public class Question
 {
@@ -17,12 +17,20 @@ public class Question
 
     public int? SheetNumber { get; set; }
 
-    public int? PlanOrder { get; set; }
+    public PracticeProblem? Practice { get; set; }
 
-    public int TopicId { get; set; } 
+    // null = part of the shared bank. Otherwise only this user sees it.
+    public string? OwnerId { get; set; }
+
+    public int TopicId { get; set; }
 
     public Topic Topic { get; set; } = null!;
 
     public ICollection<Company> Companies { get; set; } = [];
 
+    public ICollection<PlanItem> PlanItems { get; set; } = [];
+
+    public ICollection<QuestionProgress> Progress { get; set; } = [];
+
+    public ICollection<TopicMark> TopicMarks { get; set; } = [];
 }

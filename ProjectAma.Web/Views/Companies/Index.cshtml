@@ -1,0 +1,67 @@
+@model CompaniesViewModel
+@{
+    ViewData["Title"] = "Companies";
+}
+
+<header class="page-head">
+    <div>
+        <h1 class="page-title">Companies</h1>
+        <p class="page-lead">Search a question to see who asks it, or open a company to see its questions.</p>
+    </div>
+</header>
+
+<form method="get" class="filters section" role="search">
+    <input type="search" name="search" value="@Model.Search" placeholder="Two Sum" aria-label="Search a question by name" />
+    <button type="submit" class="btn-ghost">Search</button>
+</form>
+
+@if (!string.IsNullOrEmpty(Model.Search))
+{
+    <div class="frame mt-3">
+        <div class="frame-head">
+            <h2 class="frame-title">Questions matching “@Model.Search”</h2>
+            <span class="frame-meta">@Model.Matches.Count</span>
+        </div>
+        <div class="surface">
+            @if (Model.Matches.Count == 0)
+            {
+                <p class="day-note">No question with company data matches.</p>
+            }
+            else
+            {
+                <table class="data-table">
+                    <thead><tr><th scope="col">Question</th><th scope="col">Companies</th></tr></thead>
+                    <tbody>
+                        @foreach (var match in Model.Matches)
+                        {
+                            <tr>
+                                <td><a class="q-title" asp-controller="Questions" asp-action="Details" asp-route-id="@match.Question.Id">@match.Question.Title</a></td>
+                                <td>
+                                    <span class="q-meta">
+                                        @foreach (var company in match.Companies)
+                                        {
+                                            <a asp-action="Details" asp-route-id="@company.Id">@company.Name</a>
+                                        }
+                                    </span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </div>
+}
+
+<div class="frame mt-3">
+    <div class="frame-head">
+        <h2 class="frame-title">All companies</h2>
+        <span class="frame-meta">@Model.Companies.Count</span>
+    </div>
+    <div class="surface link-grid">
+        @foreach (var company in Model.Companies)
+        {
+            <a asp-action="Details" asp-route-id="@company.Id"><span>@company.Name</span><small>@company.Solved / @company.Total</small></a>
+        }
+    </div>
+</div>

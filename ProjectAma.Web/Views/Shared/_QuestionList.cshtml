@@ -1,0 +1,63 @@
+@model IReadOnlyList<QuestionRow>
+@inject IUserClock Clock
+@{
+    var today = Clock.Today;
+}
+@* The question list of the Dashboard, Plan, Questions and Companies pages.
+   Ticking a box calls ProgressController.Stage through site.js.
+   On a narrow screen the boxes move under the title, so nothing scrolls sideways. *@
+<div class="q-list">
+    <div class="q-row q-row-head" aria-hidden="true">
+        <span>Question</span>
+        <span>Level</span>
+        @foreach (var label in StageLabels.All)
+        {
+            <span class="tick" title="@label.Name">@label.Short</span>
+        }
+        <span>Next revision</span>
+    </div>
+    @foreach (var row in Model)
+    {
+        var q = row.Question;
+        var (nextText, nextCss) = row.Progress.NextRevisionText(today);
+        <article class="q-row" data-question="@q.Id">
+            <div class="q-main">
+                <a class="q-title" asp-controller="Questions" asp-action="Details" asp-route-id="@q.Id">@q.Title</a>
+                <span class="tag" data-solved hidden="@(!row.Progress.IsSolved)">Solved</span>
+                <span class="q-meta">
+                    <span>@q.Topic.Name</span>
+                    @if (q.Url != "")
+                    {
+                        <a href="@q.Url" target="_blank" rel="noopener">@WebExtensions.SiteName(q.Url)</a>
+                    }
+                    else if (q.OwnerId is null)
+                    {
+                        <span>Practice yourself</span>
+                    }
+                    @if (row.PlanDay is not null)
+                    {
+                        <span>Day @row.PlanDay</span>
+                    }
+                    @if (row.Progress.Pattern != "")
+                    {
+                        <span>@row.Progress.Pattern</span>
+                    }
+                </span>
+            </div>
+            <span class="q-level">@q.Difficulty</span>
+            @foreach (var label in StageLabels.All)
+            {
+                <label class="tick" title="@label.Name">
+                    <input type="checkbox" data-stage="@((int)label.Stage)" data-url="@Url.Action("Stage", "Progress")"
+                           checked="@row.Progress.Stages.HasFlag(label.Stage)" aria-label="@label.Name: @q.Title" />
+                    <span class="tick-name" aria-hidden="true">@label.Short</span>
+                </label>
+            }
+            <span class="q-next"><span class="q-next-name">Next revision: </span><span class="@nextCss" data-next>@nextText</span></span>
+            @if (q.Practice is not null)
+            {
+                <div class="q-practice"><partial name="_Practice" model="q" /></div>
+            }
+        </article>
+    }
+</div>

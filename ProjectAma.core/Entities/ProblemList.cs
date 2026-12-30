@@ -1,4 +1,4 @@
-﻿
+
 
 
 namespace ProjectAma.core.Entities;
@@ -11,5 +11,7 @@ public enum ProblemList
     Blind75 = 2,
     NeetCode150 = 4,
     LeetCodePatterns = 8,
-    NeetCodeAll = 16
+    NeetCodeAll = 16,
+    StarterPractice = 32,
+    ProPicks = 64
 }

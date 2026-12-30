@@ -1,33 +1,36 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using ProjectAma.core.Entities;
+using ProjectAma.Infrastructure.Services;
 using ProjectAma.Web.Models;
-using Microsoft.EntityFrameworkCore;
-using ProjectAma.Infrastructure.Data;
+using ProjectAma.Web.Services;
 
-namespace ProjectAma.Web.Controllers
+namespace ProjectAma.Web.Controllers;
+
+public class HomeController(DashboardService dashboard, PlanService plan) : Controller
 {
-    public class HomeController(AppDbContext db) : Controller
+    public async Task<IActionResult> Index(Level level = Level.Starter)
     {
+        if (User.Identity?.IsAuthenticated == true)
+            return View(new DashboardViewModel { Dashboard = await dashboard.GetAsync(User.GetUserId()) });
 
-        public async Task<IActionResult> Index()
-        {
-            var model = new DashboardViewModel
-            {
-                PlannedCount = await db.Questions.CountAsync(q => q.PlanOrder != null),
-                TodayQuestions = await db.Questions
-                    .Include(q => q.Topic)
-                    .Where(q => q.PlanOrder >= 1 && q.PlanOrder <= 4)
-                    .OrderBy(q => q.PlanOrder)
-                    .ToListAsync()
-            };
+        if (!Enum.IsDefined(level))
+            level = Level.Starter;
 
-            return View(model);
-        }
+        return View(new DashboardViewModel { Preview = await plan.GetPreviewAsync(level) });
+    }
 
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
-        {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
-        }
+    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+    public IActionResult Error()
+    {
+        return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+    }
+
+    // 404 and similar answers, shown in the site's own design.
+    // [FromRoute]: after a failed POST the form is still there, and its "id" would win otherwise.
+    public new IActionResult StatusCode([FromRoute] int id)
+    {
+        Response.StatusCode = id;
+        return View(id);
     }
 }

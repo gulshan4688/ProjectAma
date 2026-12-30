@@ -1,5 +1,3 @@
-﻿
-
 namespace ProjectAma.core.Entities;
 
 public class Topic
@@ -10,6 +8,8 @@ public class Topic
 
     public int DisplayOrder { get; set; }
 
-    public ICollection<Question> Questions { get; set; } = [];
+    // null = built-in topic. Otherwise only this user sees it.
+    public string? OwnerId { get; set; }
 
+    public ICollection<Question> Questions { get; set; } = [];
 }

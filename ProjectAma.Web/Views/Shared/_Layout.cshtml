@@ -1,9 +1,35 @@
-﻿<!DOCTYPE html>
+@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
+@{
+    var title = $"{ViewData["Title"]} · Project AMA";
+    var description = ViewData["Description"] as string
+        ?? "A 90-day DSA plan for beginners, interview preparation and pros, with spaced revision and hints from Claude.";
+
+    // One preview picture for each section, in wwwroot/preview. Chat apps need the full address.
+    var section = ViewContext.RouteData.Values["controller"]?.ToString()?.ToLowerInvariant();
+    var preview = section is "plan" or "questions" or "revision" or "companies" or "topics" or "settings" or "account" ? section : "home";
+    var site = $"{Context.Request.Scheme}://{Context.Request.Host}";
+}
+<!DOCTYPE html>
 <html lang="en" data-theme="dark" data-bs-theme="dark">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] · DSA Mastery</title>
+    <title>@title</title>
+    <meta name="description" content="@description" />
+    <meta name="theme-color" content="#1a1a1a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="@title" />
+    <meta property="og:description" content="@description" />
+    <meta property="og:image" content="@(site)/preview/@(preview).png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content="@(site)@Context.Request.Path" />
+    <meta name="twitter:card" content="summary_large_image" />
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        @* site.js sends this token with every fetch call, so [ValidateAntiForgeryToken] accepts it. *@
+        <meta name="csrf-token" content="@Antiforgery.GetAndStoreTokens(Context).RequestToken" />
+    }
     <script>
         // Apply the saved theme before the first paint, so the page never flashes.
         try {
@@ -14,9 +40,8 @@
             }
         } catch (e) { }
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="icon" href="~/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="~/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
@@ -31,6 +56,7 @@
         </aside>
 
         <main class="content" id="main">
+            <partial name="_Message" />
             @RenderBody()
         </main>
     </div>
@@ -39,7 +65,7 @@
 
     <div class="offcanvas offcanvas-start nav-drawer" tabindex="-1" id="navDrawer" aria-labelledby="navDrawerLabel">
         <div class="offcanvas-header">
-            <span class="brand" id="navDrawerLabel">DSA Mastery</span>
+            <span class="brand" id="navDrawerLabel">Project AMA</span>
             <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close menu"></button>
         </div>
         <div class="offcanvas-body">
@@ -47,9 +73,14 @@
         </div>
     </div>
 
+    @* site.js writes short messages here, for example when a tick could not be saved. *@
+    <div class="toast-line" id="toast" role="status" aria-live="polite"></div>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/lib/gsap/gsap.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/motion.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

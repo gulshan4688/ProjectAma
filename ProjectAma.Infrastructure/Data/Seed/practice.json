@@ -1,0 +1,1666 @@
+[
+ {
+  "externalId": "start-io-01",
+  "title": "Greet by Name",
+  "topic": "Input and Output",
+  "statement": "A program should greet the person who opens it. Read a name and print a greeting.",
+  "input": "One word: the name.",
+  "output": "Hello, then a comma, a space, the name and an exclamation mark.",
+  "examples": [
+   {
+    "input": "Asha",
+    "output": "Hello, Asha!"
+   },
+   {
+    "input": "Ravi",
+    "output": "Hello, Ravi!"
+   }
+  ],
+  "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nvoid greet(string name) {\n    // Write your code here.\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    string name;\n    cin >> name;\n    greet(name);\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static void greet(String name) {\n        // Write your code here.\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String name = in.next();\n        greet(name);\n    }\n}"
+ },
+ {
+  "externalId": "start-io-02",
+  "title": "Shop Bill",
+  "topic": "Input and Output",
+  "statement": "A shop sells one kind of notebook. You know the price of one notebook and how many were bought. Find the bill.",
+  "input": "Two whole numbers: the price and the quantity.",
+  "output": "The total amount.",
+  "examples": [
+   {
+    "input": "40 3",
+    "output": "120"
+   },
+   {
+    "input": "15 10",
+    "output": "150"
+   }
+  ],
+  "cpp": "#include <iostream>\nusing namespace std;\n\nint totalBill(int price, int quantity) {\n    // Write your code here.\n    return 0; // change this line\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int price, quantity;\n    cin >> price >> quantity;\n    cout << totalBill(price, quantity) << endl;\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static int totalBill(int price, int quantity) {\n        // Write your code here.\n        return 0; // change this line\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int price = in.nextInt();\n        int quantity = in.nextInt();\n        System.out.println(totalBill(price, quantity));\n    }\n}"
+ },
+ {
+  "externalId": "start-io-03",
+  "title": "Average of Three Marks",
+  "topic": "Input and Output",
+  "statement": "A student got marks in three subjects. Find the average. Be careful: 7 / 2 gives 3 when both numbers are whole numbers.",
+  "input": "Three whole numbers: the marks.",
+  "output": "The average with two digits after the decimal point.",
+  "examples": [
+   {
+    "input": "70 80 95",
+    "output": "81.67"
+   },
+   {
+    "input": "10 10 11",
+    "output": "10.33"
+   }
+  ],
+  "cpp": "#include <iostream>\n#include <iomanip>\nusing namespace std;\n\ndouble averageMarks(int a, int b, int c) {\n    // Write your code here.\n    return 0; // change this line\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int a, b, c;\n    cin >> a >> b >> c;\n    cout << fixed << setprecision(2) << averageMarks(a, b, c) << endl;\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static double averageMarks(int a, int b, int c) {\n        // Write your code here.\n        return 0; // change this line\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int a = in.nextInt();\n        int b = in.nextInt();\n        int c = in.nextInt();\n        System.out.printf(\"%.2f%n\", averageMarks(a, b, c));\n    }\n}"
+ },
+ {
+  "externalId": "start-io-04",
+  "title": "Swap Seats",
+  "topic": "Input and Output",
+  "statement": "Two students swap seats. The first sits on seat a and the second on seat b. Print their seats after the swap.",
+  "input": "Two whole numbers: a and b.",
+  "output": "b and a on one line, with a space between them.",
+  "examples": [
+   {
+    "input": "4 9",
+    "output": "9 4"
+   },
+   {
+    "input": "12 3",
+    "output": "3 12"
+   }
+  ],
+  "cpp": "#include <iostream>\nusing namespace std;\n\nvoid swapSeats(int a, int b) {\n    // Write your code here.\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int a, b;\n    cin >> a >> b;\n    swapSeats(a, b);\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static void swapSeats(int a, int b) {\n        // Write your code here.\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int a = in.nextInt();\n        int b = in.nextInt();\n        swapSeats(a, b);\n    }\n}"
+ },
+ {
+  "externalId": "start-io-05",
+  "title": "Paise to Rupees",
+  "topic": "Input and Output",
+  "statement": "A machine counts money only in paise. 100 paise make 1 rupee. Show the amount in rupees and paise.",
+  "input": "One whole number: the paise.",
+  "output": "The rupees and the leftover paise, written as in the examples.",
+  "examples": [
+   {
+    "input": "1235",
+    "output": "12 rupees 35 paise"
+   },
+   {
+    "input": "80",
+    "output": "0 rupees 80 paise"
+   }
+  ],
+  "cpp": "#include <iostream>\nusing namespace std;\n\nvoid showMoney(int paise) {\n    // Write your code here.\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int paise;\n    cin >> paise;\n    showMoney(paise);\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static void showMoney(int paise) {\n        // Write your code here.\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int paise = in.nextInt();\n        showMoney(paise);\n    }\n}"
+ },
+ {
+  "externalId": "start-io-06",
+  "title": "Movie Length",
+  "topic": "Input and Output",
+  "statement": "A movie is a number of minutes long. Show the length in hours and minutes.",
+  "input": "One whole number: the minutes.",
+  "output": "The hours and the leftover minutes, written as in the examples.",
+  "examples": [
+   {
+    "input": "135",
+    "output": "2 h 15 min"
+   },
+   {
+    "input": "60",
+    "output": "1 h 0 min"
+   }
+  ],
+  "cpp": "#include <iostream>\nusing namespace std;\n\nvoid showLength(int minutes) {\n    // Write your code here.\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int minutes;\n    cin >> minutes;\n    showLength(minutes);\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static void showLength(int minutes) {\n        // Write your code here.\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int minutes = in.nextInt();\n        showLength(minutes);\n    }\n}"
+ },
+ {
+  "externalId": "start-io-07",
+  "title": "Last Two Digits",
+  "topic": "Input and Output",
+  "statement": "A lucky draw uses only the last two digits of a ticket number. Find them as a number. Hint: think about the remainder.",
+  "input": "One whole number: the ticket number.",
+  "output": "The last two digits as a number, so 1205 gives 5.",
+  "examples": [
+   {
+    "input": "48273",
+    "output": "73"
+   },
+   {
+    "input": "1205",
+    "output": "5"
+   }
+  ],
+  "cpp": "#include <iostream>\nusing namespace std;\n\nint lastTwoDigits(int ticket) {\n    // Write your code here.\n    return 0; // change this line\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int ticket;\n    cin >> ticket;\n    cout << lastTwoDigits(ticket) << endl;\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static int lastTwoDigits(int ticket) {\n        // Write your code here.\n        return 0; // change this line\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int ticket = in.nextInt();\n        System.out.println(lastTwoDigits(ticket));\n    }\n}"
+ },
+ {
+  "externalId": "start-io-08",
+  "title": "Fence and Grass",
+  "topic": "Input and Output",
+  "statement": "A garden is a rectangle. You need a fence around it and grass inside it. Find how much of each you need.",
+  "input": "Two whole numbers: the length and the width.",
+  "output": "Two lines: first the length of the fence, then the area of the grass.",
+  "examples": [
+   {
+    "input": "5 3",
+    "output": "16\n15"
+   },
+   {
+    "input": "10 10",
+    "output": "40\n100"
+   }
+  ],
+  "cpp": "#include <iostream>\nusing namespace std;\n\nvoid measureGarden(int length, int width) {\n    // Write your code here.\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int length, width;\n    cin >> length >> width;\n    measureGarden(length, width);\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static void measureGarden(int length, int width) {\n        // Write your code here.\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int length = in.nextInt();\n        int width = in.nextInt();\n        measureGarden(length, width);\n    }\n}"
+ },
+ {
+  "externalId": "start-io-09",
+  "title": "Fever Check",
+  "topic": "Input and Output",
+  "statement": "A thermometer shows Celsius, but the doctor wants Fahrenheit. Multiply by 9, divide by 5, then add 32.",
+  "input": "One number: the temperature in Celsius.",
+  "output": "The temperature in Fahrenheit with two digits after the decimal point.",
+  "examples": [
+   {
+    "input": "37",
+    "output": "98.60"
+   },
+   {
+    "input": "38.5",
+    "output": "101.30"
+   }
+  ],
+  "cpp": "#include <iostream>\n#include <iomanip>\nusing namespace std;\n\ndouble toFahrenheit(double celsius) {\n    // Write your code here.\n    return 0; // change this line\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    double celsius;\n    cin >> celsius;\n    cout << fixed << setprecision(2) << toFahrenheit(celsius) << endl;\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static double toFahrenheit(double celsius) {\n        // Write your code here.\n        return 0; // change this line\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        double celsius = in.nextDouble();\n        System.out.printf(\"%.2f%n\", toFahrenheit(celsius));\n    }\n}"
+ },
+ {
+  "externalId": "start-io-10",
+  "title": "Share the Sweets",
+  "topic": "Input and Output",
+  "statement": "Sweets are shared equally among some children. The leftover sweets stay in the box.",
+  "input": "Two whole numbers: the sweets and the children (at least 1).",
+  "output": "Two numbers on one line: sweets for each child, then sweets left in the box.",
+  "examples": [
+   {
+    "input": "23 5",
+    "output": "4 3"
+   },
+   {
+    "input": "12 4",
+    "output": "3 0"
+   }
+  ],
+  "cpp": "#include <iostream>\nusing namespace std;\n\nvoid shareSweets(int sweets, int children) {\n    // Write your code here.\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int sweets, children;\n    cin >> sweets >> children;\n    shareSweets(sweets, children);\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static void shareSweets(int sweets, int children) {\n        // Write your code here.\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int sweets = in.nextInt();\n        int children = in.nextInt();\n        shareSweets(sweets, children);\n    }\n}"
+ },
+ {
+  "externalId": "start-io-11",
+  "title": "Name on a List",
+  "topic": "Input and Output",
+  "statement": "A school list shows the last name first. Print a name in that style.",
+  "input": "Two words: the first name and the last name.",
+  "output": "The last name, a comma, a space and the first name.",
+  "examples": [
+   {
+    "input": "Meera Rao",
+    "output": "Rao, Meera"
+   },
+   {
+    "input": "Arjun Singh",
+    "output": "Singh, Arjun"
+   }
+  ],
+  "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nvoid listName(string first, string last) {\n    // Write your code here.\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    string first, last;\n    cin >> first >> last;\n    listName(first, last);\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static void listName(String first, String last) {\n        // Write your code here.\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String first = in.next();\n        String last = in.next();\n        listName(first, last);\n    }\n}"
+ },
+ {
+  "externalId": "start-if-01",
+  "title": "Old Enough to Vote",
+  "topic": "Conditions",
+  "statement": "A person can vote from the age of 18. Check if this person can vote.",
+  "input": "One whole number: the age.",
+  "output": "Yes or No.",
+  "examples": [
+   {
+    "input": "18",
+    "output": "Yes"
+   },
+   {
+    "input": "17",
+    "output": "No"
+   }
+  ],
+  "cpp": "#include <iostream>\nusing namespace std;\n\nbool canVote(int age) {\n    // Write your code here.\n    return false; // change this line\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int age;\n    cin >> age;\n    cout << (canVote(age) ? \"Yes\" : \"No\") << endl;\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static boolean canVote(int age) {\n        // Write your code here.\n        return false; // change this line\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int age = in.nextInt();\n        System.out.println(canVote(age) ? \"Yes\" : \"No\");\n    }\n}"
+ },
+ {
+  "externalId": "start-if-02",
+  "title": "Taller Friend",
+  "topic": "Conditions",
+  "statement": "Two friends compare their heights in centimetres. Find the height of the taller one. If they are equal, print that height.",
+  "input": "Two whole numbers: the heights.",
+  "output": "The larger height.",
+  "examples": [
+   {
+    "input": "160 172",
+    "output": "172"
+   },
+   {
+    "input": "150 150",
+    "output": "150"
+   }
+  ],
+  "cpp": "#include <iostream>\nusing namespace std;\n\nint tallerHeight(int a, int b) {\n    // Write your code here.\n    return 0; // change this line\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int a, b;\n    cin >> a >> b;\n    cout << tallerHeight(a, b) << endl;\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static int tallerHeight(int a, int b) {\n        // Write your code here.\n        return 0; // change this line\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int a = in.nextInt();\n        int b = in.nextInt();\n        System.out.println(tallerHeight(a, b));\n    }\n}"
+ },
+ {
+  "externalId": "start-if-03",
+  "title": "Middle Runner",
+  "topic": "Conditions",
+  "statement": "Three runners finished a race with different times. Find the time of the runner who came second.",
+  "input": "Three different whole numbers: the times.",
+  "output": "The time that is neither the smallest nor the largest.",
+  "examples": [
+   {
+    "input": "52 48 60",
+    "output": "52"
+   },
+   {
+    "input": "9 7 8",
+    "output": "8"
+   }
+  ],
+  "cpp": "#include <iostream>\nusing namespace std;\n\nint secondPlace(int a, int b, int c) {\n    // Write your code here.\n    return 0; // change this line\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int a, b, c;\n    cin >> a >> b >> c;\n    cout << secondPlace(a, b, c) << endl;\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static int secondPlace(int a, int b, int c) {\n        // Write your code here.\n        return 0; // change this line\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int a = in.nextInt();\n        int b = in.nextInt();\n        int c = in.nextInt();\n        System.out.println(secondPlace(a, b, c));\n    }\n}"
+ },
+ {
+  "externalId": "start-if-04",
+  "title": "Grade from Marks",
+  "topic": "Conditions",
+  "statement": "Marks become a grade: 90 or more is A, 75 to 89 is B, 50 to 74 is C, and below 50 is F.",
+  "input": "One whole number from 0 to 100: the marks.",
+  "output": "One letter: A, B, C or F.",
+  "examples": [
+   {
+    "input": "90",
+    "output": "A"
+   },
+   {
+    "input": "74",
+    "output": "C"
+   },
+   {
+    "input": "12",
+    "output": "F"
+   }
+  ],
+  "cpp": "#include <iostream>\nusing namespace std;\n\nchar findGrade(int marks) {\n    // Write your code here.\n    return ' '; // change this line\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int marks;\n    cin >> marks;\n    cout << findGrade(marks) << endl;\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static char findGrade(int marks) {\n        // Write your code here.\n        return ' '; // change this line\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int marks = in.nextInt();\n        System.out.println(findGrade(marks));\n    }\n}"
+ },
+ {
+  "externalId": "start-if-05",
+  "title": "Museum Ticket",
+  "topic": "Conditions",
+  "statement": "A museum has three prices. Children under 5 enter free. People from 5 to 12, and people of 60 or older, pay 50. Everyone else pays 100.",
+  "input": "One whole number: the age.",
+  "output": "The ticket price.",
+  "examples": [
+   {
+    "input": "4",
+    "output": "0"
+   },
+   {
+    "input": "12",
+    "output": "50"
+   },
+   {
+    "input": "35",
+    "output": "100"
+   }
+  ],
+  "cpp": "#include <iostream>\nusing namespace std;\n\nint ticketPrice(int age) {\n    // Write your code here.\n    return 0; // change this line\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int age;\n    cin >> age;\n    cout << ticketPrice(age) << endl;\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static int ticketPrice(int age) {\n        // Write your code here.\n        return 0; // change this line\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int age = in.nextInt();\n        System.out.println(ticketPrice(age));\n    }\n}"
+ },
+ {
+  "externalId": "start-if-06",
+  "title": "Same Direction",
+  "topic": "Conditions",
+  "statement": "Two cars move on a straight road. A positive speed means right and a negative speed means left. Check if both move in the same direction. No speed is 0.",
+  "input": "Two whole numbers: the speeds. Neither is 0.",
+  "output": "Yes or No.",
+  "examples": [
+   {
+    "input": "40 60",
+    "output": "Yes"
+   },
+   {
+    "input": "-30 50",
+    "output": "No"
+   }
+  ],
+  "cpp": "#include <iostream>\nusing namespace std;\n\nbool sameDirection(int a, int b) {\n    // Write your code here.\n    return false; // change this line\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int a, b;\n    cin >> a >> b;\n    cout << (sameDirection(a, b) ? \"Yes\" : \"No\") << endl;\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static boolean sameDirection(int a, int b) {\n        // Write your code here.\n        return false; // change this line\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int a = in.nextInt();\n        int b = in.nextInt();\n        System.out.println(sameDirection(a, b) ? \"Yes\" : \"No\");\n    }\n}"
+ },
+ {
+  "externalId": "start-if-07",
+  "title": "Electricity Bill",
+  "topic": "Conditions",
+  "statement": "The first 100 units cost 3 each. The next 100 units cost 5 each. Every unit after that costs 8. Find the bill.",
+  "input": "One whole number: the units used.",
+  "output": "The bill.",
+  "examples": [
+   {
+    "input": "80",
+    "output": "240"
+   },
+   {
+    "input": "150",
+    "output": "550"
+   },
+   {
+    "input": "250",
+    "output": "1200"
+   }
+  ],
+  "cpp": "#include <iostream>\nusing namespace std;\n\nint electricityBill(int units) {\n    // Write your code here.\n    return 0; // change this line\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int units;\n    cin >> units;\n    cout << electricityBill(units) << endl;\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static int electricityBill(int units) {\n        // Write your code here.\n        return 0; // change this line\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int units = in.nextInt();\n        System.out.println(electricityBill(units));\n    }\n}"
+ },
+ {
+  "externalId": "start-if-08",
+  "title": "Name the Triangle",
+  "topic": "Conditions",
+  "statement": "Three sticks may form a triangle. They can only do it when any two together are longer than the third. Name the triangle: Equilateral (all sides equal), Isosceles (exactly two equal) or Scalene (none equal).",
+  "input": "Three whole numbers: the sides.",
+  "output": "Equilateral, Isosceles, Scalene or Not a triangle.",
+  "examples": [
+   {
+    "input": "5 5 8",
+    "output": "Isosceles"
+   },
+   {
+    "input": "3 4 5",
+    "output": "Scalene"
+   },
+   {
+    "input": "1 2 9",
+    "output": "Not a triangle"
+   }
+  ],
+  "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstring nameTriangle(int a, int b, int c) {\n    // Write your code here.\n    return \"\"; // change this line\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int a, b, c;\n    cin >> a >> b >> c;\n    cout << nameTriangle(a, b, c) << endl;\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static String nameTriangle(int a, int b, int c) {\n        // Write your code here.\n        return \"\"; // change this line\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int a = in.nextInt();\n        int b = in.nextInt();\n        int c = in.nextInt();\n        System.out.println(nameTriangle(a, b, c));\n    }\n}"
+ },
+ {
+  "externalId": "start-if-09",
+  "title": "Chess Square Colour",
+  "topic": "Conditions",
+  "statement": "On a board of 8 rows and 8 columns, the square in row 1, column 1 is black. The colours change with every step. Find the colour of a square.",
+  "input": "Two whole numbers from 1 to 8: the row and the column.",
+  "output": "Black or White.",
+  "examples": [
+   {
+    "input": "1 1",
+    "output": "Black"
+   },
+   {
+    "input": "3 6",
+    "output": "White"
+   }
+  ],
+  "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstring squareColour(int row, int column) {\n    // Write your code here.\n    return \"\"; // change this line\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int row, column;\n    cin >> row >> column;\n    cout << squareColour(row, column) << endl;\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static String squareColour(int row, int column) {\n        // Write your code here.\n        return \"\"; // change this line\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int row = in.nextInt();\n        int column = in.nextInt();\n        System.out.println(squareColour(row, column));\n    }\n}"
+ },
+ {
+  "externalId": "start-if-10",
+  "title": "Pocket Calculator",
+  "topic": "Conditions",
+  "statement": "Build a small calculator for + - * and /. Division uses whole numbers, so 7 / 2 is 3. The second number is never 0 for a division.",
+  "input": "A number, a sign and a number, with spaces between them.",
+  "output": "The answer.",
+  "examples": [
+   {
+    "input": "8 * 7",
+    "output": "56"
+   },
+   {
+    "input": "7 / 2",
+    "output": "3"
+   }
+  ],
+  "cpp": "#include <iostream>\nusing namespace std;\n\nint calculate(int a, char sign, int b) {\n    // Write your code here.\n    return 0; // change this line\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int a;\n    cin >> a;\n    char sign;\n    cin >> sign;\n    int b;\n    cin >> b;\n    cout << calculate(a, sign, b) << endl;\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static int calculate(int a, char sign, int b) {\n        // Write your code here.\n        return 0; // change this line\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int a = in.nextInt();\n        char sign = in.next().charAt(0);\n        int b = in.nextInt();\n        System.out.println(calculate(a, sign, b));\n    }\n}"
+ },
+ {
+  "externalId": "start-if-11",
+  "title": "Digital Clock",
+  "topic": "Conditions",
+  "statement": "A clock always shows two digits for the hour and two for the minute, so 9 hours 5 minutes is 09:05.",
+  "input": "Two whole numbers: the hour (0 to 23) and the minute (0 to 59).",
+  "output": "The time as HH:MM.",
+  "examples": [
+   {
+    "input": "9 5",
+    "output": "09:05"
+   },
+   {
+    "input": "14 30",
+    "output": "14:30"
+   }
+  ],
+  "cpp": "#include <iostream>\nusing namespace std;\n\nvoid showClock(int hour, int minute) {\n    // Write your code here.\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int hour, minute;\n    cin >> hour >> minute;\n    showClock(hour, minute);\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static void showClock(int hour, int minute) {\n        // Write your code here.\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int hour = in.nextInt();\n        int minute = in.nextInt();\n        showClock(hour, minute);\n    }\n}"
+ },
+ {
+  "externalId": "start-loop-01",
+  "title": "Count the Stairs",
+  "topic": "Loops",
+  "statement": "You climb n stairs and say each number aloud. Print all the numbers from 1 to n.",
+  "input": "One whole number: n (at least 1).",
+  "output": "The numbers from 1 to n on one line, with a space between them.",
+  "examples": [
+   {
+    "input": "5",
+    "output": "1 2 3 4 5"
+   },
+   {
+    "input": "1",
+    "output": "1"
+   }
+  ],
+  "cpp": "#include <iostream>\nusing namespace std;\n\nvoid countStairs(int n) {\n    // Write your code here.\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int n;\n    cin >> n;\n    countStairs(n);\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static void countStairs(int n) {\n        // Write your code here.\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        countStairs(n);\n    }\n}"
+ },
+ {
+  "externalId": "start-loop-02",
+  "title": "Rocket Countdown",
+  "topic": "Loops",
+  "statement": "Count down from n to 1, then launch the rocket.",
+  "input": "One whole number: n (at least 1).",
+  "output": "The numbers from n down to 1 and then the word Go! on one line.",
+  "examples": [
+   {
+    "input": "5",
+    "output": "5 4 3 2 1 Go!"
+   },
+   {
+    "input": "3",
+    "output": "3 2 1 Go!"
+   }
+  ],
+  "cpp": "#include <iostream>\nusing namespace std;\n\nvoid launch(int n) {\n    // Write your code here.\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int n;\n    cin >> n;\n    launch(n);\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static void launch(int n) {\n        // Write your code here.\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        launch(n);\n    }\n}"
+ },
+ {
+  "externalId": "start-loop-03",
+  "title": "Times Table Card",
+  "topic": "Loops",
+  "statement": "Make a card that shows the first five lines of a times table.",
+  "input": "One whole number: n.",
+  "output": "Five lines, written as in the examples.",
+  "examples": [
+   {
+    "input": "7",
+    "output": "7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35"
+   },
+   {
+    "input": "12",
+    "output": "12 x 1 = 12\n12 x 2 = 24\n12 x 3 = 36\n12 x 4 = 48\n12 x 5 = 60"
+   }
+  ],
+  "cpp": "#include <iostream>\nusing namespace std;\n\nvoid timesTable(int n) {\n    // Write your code here.\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int n;\n    cin >> n;\n    timesTable(n);\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static void timesTable(int n) {\n        // Write your code here.\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        timesTable(n);\n    }\n}"
+ },
+ {
+  "externalId": "start-loop-04",
+  "title": "Even House Numbers",
+  "topic": "Loops",
+  "statement": "The houses on one side of a street have even numbers. Add all the even numbers from 1 to n.",
+  "input": "One whole number: n (at least 1).",
+  "output": "The sum of the even numbers.",
+  "examples": [
+   {
+    "input": "10",
+    "output": "30"
+   },
+   {
+    "input": "7",
+    "output": "12"
+   }
+  ],
+  "cpp": "#include <iostream>\nusing namespace std;\n\nint sumOfEven(int n) {\n    // Write your code here.\n    return 0; // change this line\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int n;\n    cin >> n;\n    cout << sumOfEven(n) << endl;\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static int sumOfEven(int n) {\n        // Write your code here.\n        return 0; // change this line\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        System.out.println(sumOfEven(n));\n    }\n}"
+ },
+ {
+  "externalId": "start-loop-05",
+  "title": "Growing Piggy Bank",
+  "topic": "Loops",
+  "statement": "You save x rupees on day 1, 2x on day 2, 3x on day 3, and so on. How much do you have after some days?",
+  "input": "Two whole numbers: x and the number of days.",
+  "output": "The money in the piggy bank.",
+  "examples": [
+   {
+    "input": "10 3",
+    "output": "60"
+   },
+   {
+    "input": "5 7",
+    "output": "140"
+   }
+  ],
+  "cpp": "#include <iostream>\nusing namespace std;\n\nint savedMoney(int x, int days) {\n    // Write your code here.\n    return 0; // change this line\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int x, days;\n    cin >> x >> days;\n    cout << savedMoney(x, days) << endl;\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static int savedMoney(int x, int days) {\n        // Write your code here.\n        return 0; // change this line\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int x = in.nextInt();\n        int days = in.nextInt();\n        System.out.println(savedMoney(x, days));\n    }\n}"
+ },
+ {
+  "externalId": "start-loop-06",
+  "title": "Biggest Digit",
+  "topic": "Loops",
+  "statement": "Look at the digits of a number one by one and find the biggest digit. Hint: n % 10 gives the last digit and n / 10 removes it.",
+  "input": "One whole number, 0 or more.",
+  "output": "The biggest digit.",
+  "examples": [
+   {
+    "input": "48273",
+    "output": "8"
+   },
+   {
+    "input": "1110",
+    "output": "1"
+   }
+  ],
+  "cpp": "#include <iostream>\nusing namespace std;\n\nint biggestDigit(int n) {\n    // Write your code here.\n    return 0; // change this line\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int n;\n    cin >> n;\n    cout << biggestDigit(n) << endl;\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static int biggestDigit(int n) {\n        // Write your code here.\n        return 0; // change this line\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        System.out.println(biggestDigit(n));\n    }\n}"
+ },
+ {
+  "externalId": "start-loop-07",
+  "title": "How Many Sevens",
+  "topic": "Loops",
+  "statement": "A number plate has a number on it. Count how often the digit 7 appears.",
+  "input": "One whole number, 0 or more.",
+  "output": "How many digits are 7.",
+  "examples": [
+   {
+    "input": "7172",
+    "output": "2"
+   },
+   {
+    "input": "1234",
+    "output": "0"
+   }
+  ],
+  "cpp": "#include <iostream>\nusing namespace std;\n\nint countSevens(int n) {\n    // Write your code here.\n    return 0; // change this line\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int n;\n    cin >> n;\n    cout << countSevens(n) << endl;\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static int countSevens(int n) {\n        // Write your code here.\n        return 0; // change this line\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        System.out.println(countSevens(n));\n    }\n}"
+ },
+ {
+  "externalId": "start-loop-08",
+  "title": "Clap Game",
+  "topic": "Loops",
+  "statement": "Children count from 1 to n. For every number that 3 divides, they clap and don't say it.",
+  "input": "One whole number: n (at least 1).",
+  "output": "The numbers on one line, with the word clap in place of every third number.",
+  "examples": [
+   {
+    "input": "7",
+    "output": "1 2 clap 4 5 clap 7"
+   },
+   {
+    "input": "3",
+    "output": "1 2 clap"
+   }
+  ],
+  "cpp": "#include <iostream>\nusing namespace std;\n\nvoid clapGame(int n) {\n    // Write your code here.\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int n;\n    cin >> n;\n    clapGame(n);\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static void clapGame(int n) {\n        // Write your code here.\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        clapGame(n);\n    }\n}"
+ },
+ {
+  "externalId": "start-loop-09",
+  "title": "Doubling Rice",
+  "topic": "Loops",
+  "statement": "A king gives 1 grain of rice on day 1, 2 grains on day 2, 4 on day 3, and always doubles. On which day does he give at least the wanted number of grains?",
+  "input": "One whole number: the wanted grains (at least 1).",
+  "output": "The first day with at least that many grains.",
+  "examples": [
+   {
+    "input": "1",
+    "output": "1"
+   },
+   {
+    "input": "10",
+    "output": "5"
+   }
+  ],
+  "cpp": "#include <iostream>\nusing namespace std;\n\nint firstDay(int wanted) {\n    // Write your code here.\n    return 0; // change this line\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int wanted;\n    cin >> wanted;\n    cout << firstDay(wanted) << endl;\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static int firstDay(int wanted) {\n        // Write your code here.\n        return 0; // change this line\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int wanted = in.nextInt();\n        System.out.println(firstDay(wanted));\n    }\n}"
+ },
+ {
+  "externalId": "start-loop-10",
+  "title": "Folding Paper",
+  "topic": "Loops",
+  "statement": "Every fold doubles the layers of a paper. Find the layers after some folds without using a power function.",
+  "input": "One whole number from 0 to 60: the folds.",
+  "output": "The number of layers. It can be very large, so the code uses long.",
+  "examples": [
+   {
+    "input": "3",
+    "output": "8"
+   },
+   {
+    "input": "40",
+    "output": "1099511627776"
+   }
+  ],
+  "cpp": "#include <iostream>\nusing namespace std;\n\nlong long layers(int folds) {\n    // Write your code here.\n    return 0; // change this line\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int folds;\n    cin >> folds;\n    cout << layers(folds) << endl;\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static long layers(int folds) {\n        // Write your code here.\n        return 0; // change this line\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int folds = in.nextInt();\n        System.out.println(layers(folds));\n    }\n}"
+ },
+ {
+  "externalId": "start-loop-11",
+  "title": "Cut the Rope",
+  "topic": "Loops",
+  "statement": "A rope of n metres is cut in half again and again. Only whole metres count, so half of 5 is 2. How many cuts until 1 metre is left?",
+  "input": "One whole number: n (at least 1).",
+  "output": "The number of cuts.",
+  "examples": [
+   {
+    "input": "8",
+    "output": "3"
+   },
+   {
+    "input": "5",
+    "output": "2"
+   },
+   {
+    "input": "1",
+    "output": "0"
+   }
+  ],
+  "cpp": "#include <iostream>\nusing namespace std;\n\nint countCuts(int n) {\n    // Write your code here.\n    return 0; // change this line\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int n;\n    cin >> n;\n    cout << countCuts(n) << endl;\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static int countCuts(int n) {\n        // Write your code here.\n        return 0; // change this line\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        System.out.println(countCuts(n));\n    }\n}"
+ },
+ {
+  "externalId": "start-loop-12",
+  "title": "Bus Stops",
+  "topic": "Loops",
+  "statement": "A bus starts at kilometre a and stops every s kilometres until it passes kilometre b. Print every stop.",
+  "input": "Three whole numbers: a, b and s (s is at least 1, a is not more than b).",
+  "output": "All the stops on one line, with a space between them.",
+  "examples": [
+   {
+    "input": "0 20 5",
+    "output": "0 5 10 15 20"
+   },
+   {
+    "input": "3 12 4",
+    "output": "3 7 11"
+   }
+  ],
+  "cpp": "#include <iostream>\nusing namespace std;\n\nvoid printStops(int a, int b, int s) {\n    // Write your code here.\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int a, b, s;\n    cin >> a >> b >> s;\n    printStops(a, b, s);\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static void printStops(int a, int b, int s) {\n        // Write your code here.\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int a = in.nextInt();\n        int b = in.nextInt();\n        int s = in.nextInt();\n        printStops(a, b, s);\n    }\n}"
+ },
+ {
+  "externalId": "start-pat-01",
+  "title": "Square of Stars",
+  "topic": "Patterns",
+  "statement": "Print a square with n rows and n stars in every row. The outer loop makes the rows, the inner loop makes the stars of one row.",
+  "input": "One whole number: n (at least 1).",
+  "output": "The pattern. No spaces at the end of a line.",
+  "examples": [
+   {
+    "input": "4",
+    "output": "****\n****\n****\n****"
+   },
+   {
+    "input": "2",
+    "output": "**\n**"
+   }
+  ],
+  "cpp": "#include <iostream>\nusing namespace std;\n\nvoid square(int n) {\n    // Write your code here.\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int n;\n    cin >> n;\n    square(n);\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static void square(int n) {\n        // Write your code here.\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        square(n);\n    }\n}"
+ },
+ {
+  "externalId": "start-pat-02",
+  "title": "Brick Wall",
+  "topic": "Patterns",
+  "statement": "Print a wall with the given rows and columns. Use # for a brick.",
+  "input": "Two whole numbers: the rows and the columns.",
+  "output": "The pattern. No spaces at the end of a line.",
+  "examples": [
+   {
+    "input": "3 6",
+    "output": "######\n######\n######"
+   },
+   {
+    "input": "2 2",
+    "output": "##\n##"
+   }
+  ],
+  "cpp": "#include <iostream>\nusing namespace std;\n\nvoid wall(int rows, int columns) {\n    // Write your code here.\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int rows, columns;\n    cin >> rows >> columns;\n    wall(rows, columns);\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static void wall(int rows, int columns) {\n        // Write your code here.\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int rows = in.nextInt();\n        int columns = in.nextInt();\n        wall(rows, columns);\n    }\n}"
+ },
+ {
+  "externalId": "start-pat-03",
+  "title": "Picture Frame",
+  "topic": "Patterns",
+  "statement": "Print a square of stars that is empty inside. Only the first row, the last row, the first column and the last column have stars.",
+  "input": "One whole number: n (at least 1).",
+  "output": "The pattern. No spaces at the end of a line.",
+  "examples": [
+   {
+    "input": "5",
+    "output": "*****\n*   *\n*   *\n*   *\n*****"
+   },
+   {
+    "input": "3",
+    "output": "***\n* *\n***"
+   }
+  ],
+  "cpp": "#include <iostream>\nusing namespace std;\n\nvoid frame(int n) {\n    // Write your code here.\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int n;\n    cin >> n;\n    frame(n);\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static void frame(int n) {\n        // Write your code here.\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        frame(n);\n    }\n}"
+ },
+ {
+  "externalId": "start-pat-04",
+  "title": "Growing Stairs",
+  "topic": "Patterns",
+  "statement": "Row 1 has 1 star, row 2 has 2 stars, and row n has n stars.",
+  "input": "One whole number: n (at least 1).",
+  "output": "The pattern. No spaces at the end of a line.",
+  "examples": [
+   {
+    "input": "4",
+    "output": "*\n**\n***\n****"
+   },
+   {
+    "input": "3",
+    "output": "*\n**\n***"
+   }
+  ],
+  "cpp": "#include <iostream>\nusing namespace std;\n\nvoid stairs(int n) {\n    // Write your code here.\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int n;\n    cin >> n;\n    stairs(n);\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static void stairs(int n) {\n        // Write your code here.\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        stairs(n);\n    }\n}"
+ },
+ {
+  "externalId": "start-pat-05",
+  "title": "Melting Stairs",
+  "topic": "Patterns",
+  "statement": "The same stairs upside down: row 1 has n stars and the last row has 1.",
+  "input": "One whole number: n (at least 1).",
+  "output": "The pattern. No spaces at the end of a line.",
+  "examples": [
+   {
+    "input": "4",
+    "output": "****\n***\n**\n*"
+   },
+   {
+    "input": "3",
+    "output": "***\n**\n*"
+   }
+  ],
+  "cpp": "#include <iostream>\nusing namespace std;\n\nvoid meltingStairs(int n) {\n    // Write your code here.\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int n;\n    cin >> n;\n    meltingStairs(n);\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static void meltingStairs(int n) {\n        // Write your code here.\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        meltingStairs(n);\n    }\n}"
+ },
+ {
+  "externalId": "start-pat-06",
+  "title": "Stairs on the Right",
+  "topic": "Patterns",
+  "statement": "The stairs lean on the right side. Print spaces first, then stars.",
+  "input": "One whole number: n (at least 1).",
+  "output": "The pattern. No spaces at the end of a line.",
+  "examples": [
+   {
+    "input": "4",
+    "output": "   *\n  **\n ***\n****"
+   },
+   {
+    "input": "3",
+    "output": "  *\n **\n***"
+   }
+  ],
+  "cpp": "#include <iostream>\nusing namespace std;\n\nvoid rightStairs(int n) {\n    // Write your code here.\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int n;\n    cin >> n;\n    rightStairs(n);\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static void rightStairs(int n) {\n        // Write your code here.\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        rightStairs(n);\n    }\n}"
+ },
+ {
+  "externalId": "start-pat-07",
+  "title": "Pyramid",
+  "topic": "Patterns",
+  "statement": "Row 1 has 1 star, row 2 has 3, row 3 has 5. Every row is in the middle.",
+  "input": "One whole number: n (at least 1).",
+  "output": "The pattern. No spaces at the end of a line.",
+  "examples": [
+   {
+    "input": "4",
+    "output": "   *\n  ***\n *****\n*******"
+   },
+   {
+    "input": "2",
+    "output": " *\n***"
+   }
+  ],
+  "cpp": "#include <iostream>\nusing namespace std;\n\nvoid pyramid(int n) {\n    // Write your code here.\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int n;\n    cin >> n;\n    pyramid(n);\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static void pyramid(int n) {\n        // Write your code here.\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        pyramid(n);\n    }\n}"
+ },
+ {
+  "externalId": "start-pat-08",
+  "title": "Pyramid Upside Down",
+  "topic": "Patterns",
+  "statement": "Turn the pyramid over: the widest row comes first.",
+  "input": "One whole number: n (at least 1).",
+  "output": "The pattern. No spaces at the end of a line.",
+  "examples": [
+   {
+    "input": "4",
+    "output": "*******\n *****\n  ***\n   *"
+   },
+   {
+    "input": "2",
+    "output": "***\n *"
+   }
+  ],
+  "cpp": "#include <iostream>\nusing namespace std;\n\nvoid upsideDownPyramid(int n) {\n    // Write your code here.\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int n;\n    cin >> n;\n    upsideDownPyramid(n);\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static void upsideDownPyramid(int n) {\n        // Write your code here.\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        upsideDownPyramid(n);\n    }\n}"
+ },
+ {
+  "externalId": "start-pat-09",
+  "title": "Diamond",
+  "topic": "Patterns",
+  "statement": "Put a pyramid with n rows on top of an upside-down pyramid. The widest row appears only once.",
+  "input": "One whole number: n (at least 1).",
+  "output": "The pattern. No spaces at the end of a line.",
+  "examples": [
+   {
+    "input": "3",
+    "output": "  *\n ***\n*****\n ***\n  *"
+   },
+   {
+    "input": "4",
+    "output": "   *\n  ***\n *****\n*******\n *****\n  ***\n   *"
+   }
+  ],
+  "cpp": "#include <iostream>\nusing namespace std;\n\nvoid diamond(int n) {\n    // Write your code here.\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int n;\n    cin >> n;\n    diamond(n);\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static void diamond(int n) {\n        // Write your code here.\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        diamond(n);\n    }\n}"
+ },
+ {
+  "externalId": "start-pat-10",
+  "title": "Counting Rows",
+  "topic": "Patterns",
+  "statement": "Row i shows the numbers from 1 to i.",
+  "input": "One whole number: n (1 to 9).",
+  "output": "The pattern. No spaces at the end of a line.",
+  "examples": [
+   {
+    "input": "4",
+    "output": "1\n12\n123\n1234"
+   },
+   {
+    "input": "2",
+    "output": "1\n12"
+   }
+  ],
+  "cpp": "#include <iostream>\nusing namespace std;\n\nvoid countingRows(int n) {\n    // Write your code here.\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int n;\n    cin >> n;\n    countingRows(n);\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static void countingRows(int n) {\n        // Write your code here.\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        countingRows(n);\n    }\n}"
+ },
+ {
+  "externalId": "start-pat-11",
+  "title": "Row Number Rows",
+  "topic": "Patterns",
+  "statement": "Row i shows the number i, printed i times.",
+  "input": "One whole number: n (1 to 9).",
+  "output": "The pattern. No spaces at the end of a line.",
+  "examples": [
+   {
+    "input": "4",
+    "output": "1\n22\n333\n4444"
+   },
+   {
+    "input": "2",
+    "output": "1\n22"
+   }
+  ],
+  "cpp": "#include <iostream>\nusing namespace std;\n\nvoid rowNumbers(int n) {\n    // Write your code here.\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int n;\n    cin >> n;\n    rowNumbers(n);\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static void rowNumbers(int n) {\n        // Write your code here.\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        rowNumbers(n);\n    }\n}"
+ },
+ {
+  "externalId": "start-pat-12",
+  "title": "Never Stop Counting",
+  "topic": "Patterns",
+  "statement": "The numbers don't start again in a new row. Row 1 has one number, row 2 has two, and so on.",
+  "input": "One whole number: n (at least 1).",
+  "output": "The pattern, with one space between the numbers.",
+  "examples": [
+   {
+    "input": "4",
+    "output": "1\n2 3\n4 5 6\n7 8 9 10"
+   },
+   {
+    "input": "2",
+    "output": "1\n2 3"
+   }
+  ],
+  "cpp": "#include <iostream>\nusing namespace std;\n\nvoid keepCounting(int n) {\n    // Write your code here.\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int n;\n    cin >> n;\n    keepCounting(n);\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static void keepCounting(int n) {\n        // Write your code here.\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        keepCounting(n);\n    }\n}"
+ },
+ {
+  "externalId": "start-pat-13",
+  "title": "Letter Stairs",
+  "topic": "Patterns",
+  "statement": "Row 1 is A, row 2 is AB, row 3 is ABC. Hint: (char)('A' + 1) is the letter B.",
+  "input": "One whole number: n (1 to 26).",
+  "output": "The pattern. No spaces at the end of a line.",
+  "examples": [
+   {
+    "input": "4",
+    "output": "A\nAB\nABC\nABCD"
+   },
+   {
+    "input": "2",
+    "output": "A\nAB"
+   }
+  ],
+  "cpp": "#include <iostream>\nusing namespace std;\n\nvoid letterStairs(int n) {\n    // Write your code here.\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int n;\n    cin >> n;\n    letterStairs(n);\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static void letterStairs(int n) {\n        // Write your code here.\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        letterStairs(n);\n    }\n}"
+ },
+ {
+  "externalId": "start-pat-14",
+  "title": "Light Switches",
+  "topic": "Patterns",
+  "statement": "Lights are on (1) and off (0) in turn. Row i has i lights, and the last light of every row is on.",
+  "input": "One whole number: n (at least 1).",
+  "output": "The pattern. No spaces at the end of a line.",
+  "examples": [
+   {
+    "input": "4",
+    "output": "1\n01\n101\n0101"
+   },
+   {
+    "input": "3",
+    "output": "1\n01\n101"
+   }
+  ],
+  "cpp": "#include <iostream>\nusing namespace std;\n\nvoid switches(int n) {\n    // Write your code here.\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int n;\n    cin >> n;\n    switches(n);\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static void switches(int n) {\n        // Write your code here.\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        switches(n);\n    }\n}"
+ },
+ {
+  "externalId": "start-pat-15",
+  "title": "Big Cross",
+  "topic": "Patterns",
+  "statement": "Print an X in a square of n rows. A star is on both diagonals and everything else is a dot.",
+  "input": "One odd whole number: n.",
+  "output": "The pattern.",
+  "examples": [
+   {
+    "input": "5",
+    "output": "*...*\n.*.*.\n..*..\n.*.*.\n*...*"
+   },
+   {
+    "input": "3",
+    "output": "*.*\n.*.\n*.*"
+   }
+  ],
+  "cpp": "#include <iostream>\nusing namespace std;\n\nvoid cross(int n) {\n    // Write your code here.\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int n;\n    cin >> n;\n    cross(n);\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static void cross(int n) {\n        // Write your code here.\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        cross(n);\n    }\n}"
+ },
+ {
+  "externalId": "start-pat-16",
+  "title": "Mirror Numbers",
+  "topic": "Patterns",
+  "statement": "Every row counts up to its own row number and back down to 1. The rows are in the middle.",
+  "input": "One whole number: n (1 to 9).",
+  "output": "The pattern. No spaces at the end of a line.",
+  "examples": [
+   {
+    "input": "4",
+    "output": "   1\n  121\n 12321\n1234321"
+   },
+   {
+    "input": "2",
+    "output": " 1\n121"
+   }
+  ],
+  "cpp": "#include <iostream>\nusing namespace std;\n\nvoid mirrorNumbers(int n) {\n    // Write your code here.\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int n;\n    cin >> n;\n    mirrorNumbers(n);\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static void mirrorNumbers(int n) {\n        // Write your code here.\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        mirrorNumbers(n);\n    }\n}"
+ },
+ {
+  "externalId": "start-pat-17",
+  "title": "Butterfly",
+  "topic": "Patterns",
+  "statement": "Two wings of stars touch in the middle row. Print 2n - 1 rows. The spaces between the wings are printed as dots, so you can count them.",
+  "input": "One whole number: n (at least 1).",
+  "output": "The pattern.",
+  "examples": [
+   {
+    "input": "3",
+    "output": "*....*\n**..**\n******\n**..**\n*....*"
+   },
+   {
+    "input": "2",
+    "output": "*..*\n****\n*..*"
+   }
+  ],
+  "cpp": "#include <iostream>\nusing namespace std;\n\nvoid butterfly(int n) {\n    // Write your code here.\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int n;\n    cin >> n;\n    butterfly(n);\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static void butterfly(int n) {\n        // Write your code here.\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        butterfly(n);\n    }\n}"
+ },
+ {
+  "externalId": "start-fun-01",
+  "title": "Distance on a Road",
+  "topic": "Functions and Recursion",
+  "statement": "Two houses stand on a straight road at kilometre a and kilometre b. Find the distance between them. A distance is never negative.",
+  "input": "Two whole numbers: a and b.",
+  "output": "The distance.",
+  "examples": [
+   {
+    "input": "3 10",
+    "output": "7"
+   },
+   {
+    "input": "8 -2",
+    "output": "10"
+   }
+  ],
+  "cpp": "#include <iostream>\nusing namespace std;\n\nint distance(int a, int b) {\n    // Write your code here.\n    return 0; // change this line\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int a, b;\n    cin >> a >> b;\n    cout << distance(a, b) << endl;\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static int distance(int a, int b) {\n        // Write your code here.\n        return 0; // change this line\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int a = in.nextInt();\n        int b = in.nextInt();\n        System.out.println(distance(a, b));\n    }\n}"
+ },
+ {
+  "externalId": "start-fun-02",
+  "title": "Who Won the Match",
+  "topic": "Functions and Recursion",
+  "statement": "Two teams play two rounds. Add the points of both rounds and find the winner.",
+  "input": "Four whole numbers: both rounds of team 1, then both rounds of team 2.",
+  "output": "1 if team 1 won, 2 if team 2 won, 0 if it is a tie.",
+  "examples": [
+   {
+    "input": "10 20 15 12",
+    "output": "1"
+   },
+   {
+    "input": "5 5 4 6",
+    "output": "0"
+   }
+  ],
+  "cpp": "#include <iostream>\nusing namespace std;\n\nint winner(int a1, int a2, int b1, int b2) {\n    // Write your code here.\n    return 0; // change this line\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int a1, a2, b1, b2;\n    cin >> a1 >> a2 >> b1 >> b2;\n    cout << winner(a1, a2, b1, b2) << endl;\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static int winner(int a1, int a2, int b1, int b2) {\n        // Write your code here.\n        return 0; // change this line\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int a1 = in.nextInt();\n        int a2 = in.nextInt();\n        int b1 = in.nextInt();\n        int b2 = in.nextInt();\n        System.out.println(winner(a1, a2, b1, b2));\n    }\n}"
+ },
+ {
+  "externalId": "start-fun-03",
+  "title": "Price after Discount",
+  "topic": "Functions and Recursion",
+  "statement": "A shirt has a discount in percent. Find the price you pay.",
+  "input": "Two numbers: the price and the discount in percent.",
+  "output": "The new price with two digits after the decimal point.",
+  "examples": [
+   {
+    "input": "800 25",
+    "output": "600.00"
+   },
+   {
+    "input": "99.5 10",
+    "output": "89.55"
+   }
+  ],
+  "cpp": "#include <iostream>\n#include <iomanip>\nusing namespace std;\n\ndouble finalPrice(double price, double discount) {\n    // Write your code here.\n    return 0; // change this line\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    double price, discount;\n    cin >> price >> discount;\n    cout << fixed << setprecision(2) << finalPrice(price, discount) << endl;\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static double finalPrice(double price, double discount) {\n        // Write your code here.\n        return 0; // change this line\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        double price = in.nextDouble();\n        double discount = in.nextDouble();\n        System.out.printf(\"%.2f%n\", finalPrice(price, discount));\n    }\n}"
+ },
+ {
+  "externalId": "start-fun-04",
+  "title": "Down and Up Again",
+  "topic": "Functions and Recursion",
+  "statement": "A lift goes from floor n down to floor 1 and back up to n. Print every floor. Try it without a loop: the function prints n, calls itself with n - 1, then prints n again.",
+  "input": "One whole number: n (at least 1).",
+  "output": "One floor on each line. Floor 1 appears once.",
+  "examples": [
+   {
+    "input": "3",
+    "output": "3\n2\n1\n2\n3"
+   },
+   {
+    "input": "1",
+    "output": "1"
+   }
+  ],
+  "cpp": "#include <iostream>\nusing namespace std;\n\nvoid lift(int n) {\n    // Write your code here.\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int n;\n    cin >> n;\n    lift(n);\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static void lift(int n) {\n        // Write your code here.\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        lift(n);\n    }\n}"
+ },
+ {
+  "externalId": "start-fun-05",
+  "title": "Handshakes",
+  "topic": "Functions and Recursion",
+  "statement": "In a room of n people, everyone shakes hands once with everyone else. Think recursively: the last person shakes n - 1 hands, and the other n - 1 people have already done theirs.",
+  "input": "One whole number: n (at least 1).",
+  "output": "The number of handshakes.",
+  "examples": [
+   {
+    "input": "4",
+    "output": "6"
+   },
+   {
+    "input": "1",
+    "output": "0"
+   },
+   {
+    "input": "10",
+    "output": "45"
+   }
+  ],
+  "cpp": "#include <iostream>\nusing namespace std;\n\nint handshakes(int n) {\n    // Write your code here.\n    return 0; // change this line\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int n;\n    cin >> n;\n    cout << handshakes(n) << endl;\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static int handshakes(int n) {\n        // Write your code here.\n        return 0; // change this line\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        System.out.println(handshakes(n));\n    }\n}"
+ },
+ {
+  "externalId": "start-fun-06",
+  "title": "Stack of Boxes",
+  "topic": "Functions and Recursion",
+  "statement": "A stack has 1 box on top, 3 boxes below it, then 5, then 7. Find all the boxes in a stack with n layers. Use recursion: layer n has 2n - 1 boxes.",
+  "input": "One whole number: n (at least 1).",
+  "output": "The total number of boxes.",
+  "examples": [
+   {
+    "input": "3",
+    "output": "9"
+   },
+   {
+    "input": "5",
+    "output": "25"
+   }
+  ],
+  "cpp": "#include <iostream>\nusing namespace std;\n\nint boxes(int n) {\n    // Write your code here.\n    return 0; // change this line\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int n;\n    cin >> n;\n    cout << boxes(n) << endl;\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static int boxes(int n) {\n        // Write your code here.\n        return 0; // change this line\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        System.out.println(boxes(n));\n    }\n}"
+ },
+ {
+  "externalId": "start-arr-01",
+  "title": "Last in Line First",
+  "topic": "Array Basics",
+  "statement": "People stand in a line with numbers on their shirts. Print the numbers from the last person to the first.",
+  "input": "First n (at least 1), then n whole numbers.",
+  "output": "The numbers in reverse order, with a space between them.",
+  "examples": [
+   {
+    "input": "4\n5 8 2 9",
+    "output": "9 2 8 5"
+   },
+   {
+    "input": "1\n7",
+    "output": "7"
+   }
+  ],
+  "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nvoid printBackwards(vector<int> line) {\n    // Write your code here.\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int lineCount;\n    cin >> lineCount;\n    vector<int> line(lineCount);\n    for (int i = 0; i < lineCount; i++) {\n        cin >> line[i];\n    }\n    printBackwards(line);\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static void printBackwards(int[] line) {\n        // Write your code here.\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int[] line = new int[in.nextInt()];\n        for (int i = 0; i < line.length; i++) {\n            line[i] = in.nextInt();\n        }\n        printBackwards(line);\n    }\n}"
+ },
+ {
+  "externalId": "start-arr-02",
+  "title": "Shopping Total",
+  "topic": "Array Basics",
+  "statement": "A list has the price of every item in a basket. Add them all.",
+  "input": "First n (at least 1), then n whole numbers.",
+  "output": "The total.",
+  "examples": [
+   {
+    "input": "3\n40 25 10",
+    "output": "75"
+   },
+   {
+    "input": "1\n99",
+    "output": "99"
+   }
+  ],
+  "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint basketTotal(vector<int> prices) {\n    // Write your code here.\n    return 0; // change this line\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int pricesCount;\n    cin >> pricesCount;\n    vector<int> prices(pricesCount);\n    for (int i = 0; i < pricesCount; i++) {\n        cin >> prices[i];\n    }\n    cout << basketTotal(prices) << endl;\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static int basketTotal(int[] prices) {\n        // Write your code here.\n        return 0; // change this line\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int[] prices = new int[in.nextInt()];\n        for (int i = 0; i < prices.length; i++) {\n            prices[i] = in.nextInt();\n        }\n        System.out.println(basketTotal(prices));\n    }\n}"
+ },
+ {
+  "externalId": "start-arr-03",
+  "title": "Hot Days",
+  "topic": "Array Basics",
+  "statement": "A list has the temperature of every day. Count the days that were hotter than the limit.",
+  "input": "First n, then n temperatures, then the limit.",
+  "output": "The number of days above the limit.",
+  "examples": [
+   {
+    "input": "5\n31 35 29 40 35\n34",
+    "output": "3"
+   },
+   {
+    "input": "3\n20 21 22\n22",
+    "output": "0"
+   }
+  ],
+  "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint hotDays(vector<int> temperatures, int limit) {\n    // Write your code here.\n    return 0; // change this line\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int temperaturesCount;\n    cin >> temperaturesCount;\n    vector<int> temperatures(temperaturesCount);\n    for (int i = 0; i < temperaturesCount; i++) {\n        cin >> temperatures[i];\n    }\n    int limit;\n    cin >> limit;\n    cout << hotDays(temperatures, limit) << endl;\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static int hotDays(int[] temperatures, int limit) {\n        // Write your code here.\n        return 0; // change this line\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int[] temperatures = new int[in.nextInt()];\n        for (int i = 0; i < temperatures.length; i++) {\n            temperatures[i] = in.nextInt();\n        }\n        int limit = in.nextInt();\n        System.out.println(hotDays(temperatures, limit));\n    }\n}"
+ },
+ {
+  "externalId": "start-arr-04",
+  "title": "Best Sales Day",
+  "topic": "Array Basics",
+  "statement": "A list has the sales of every day. Find the day with the highest sales. Days start at 1. If two days are equal, choose the earlier one.",
+  "input": "First n (at least 1), then n whole numbers.",
+  "output": "The number of the day.",
+  "examples": [
+   {
+    "input": "4\n12 30 18 30",
+    "output": "2"
+   },
+   {
+    "input": "3\n5 4 3",
+    "output": "1"
+   }
+  ],
+  "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint bestDay(vector<int> sales) {\n    // Write your code here.\n    return 0; // change this line\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int salesCount;\n    cin >> salesCount;\n    vector<int> sales(salesCount);\n    for (int i = 0; i < salesCount; i++) {\n        cin >> sales[i];\n    }\n    cout << bestDay(sales) << endl;\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static int bestDay(int[] sales) {\n        // Write your code here.\n        return 0; // change this line\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int[] sales = new int[in.nextInt()];\n        for (int i = 0; i < sales.length; i++) {\n            sales[i] = in.nextInt();\n        }\n        System.out.println(bestDay(sales));\n    }\n}"
+ },
+ {
+  "externalId": "start-arr-05",
+  "title": "Warmest minus Coldest",
+  "topic": "Array Basics",
+  "statement": "Find how far apart the warmest and the coldest day were.",
+  "input": "First n (at least 1), then n whole numbers.",
+  "output": "The difference.",
+  "examples": [
+   {
+    "input": "5\n12 7 15 9 11",
+    "output": "8"
+   },
+   {
+    "input": "2\n-3 4",
+    "output": "7"
+   }
+  ],
+  "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint temperatureRange(vector<int> days) {\n    // Write your code here.\n    return 0; // change this line\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int daysCount;\n    cin >> daysCount;\n    vector<int> days(daysCount);\n    for (int i = 0; i < daysCount; i++) {\n        cin >> days[i];\n    }\n    cout << temperatureRange(days) << endl;\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static int temperatureRange(int[] days) {\n        // Write your code here.\n        return 0; // change this line\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int[] days = new int[in.nextInt()];\n        for (int i = 0; i < days.length; i++) {\n            days[i] = in.nextInt();\n        }\n        System.out.println(temperatureRange(days));\n    }\n}"
+ },
+ {
+  "externalId": "start-arr-06",
+  "title": "Every Second Locker",
+  "topic": "Array Basics",
+  "statement": "The lockers stand in a row. You check locker 1, 3, 5 and so on. Print the numbers written on those lockers.",
+  "input": "First n (at least 1), then n whole numbers.",
+  "output": "The numbers on one line, with a space between them.",
+  "examples": [
+   {
+    "input": "5\n11 12 13 14 15",
+    "output": "11 13 15"
+   },
+   {
+    "input": "2\n8 9",
+    "output": "8"
+   }
+  ],
+  "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nvoid everySecond(vector<int> lockers) {\n    // Write your code here.\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int lockersCount;\n    cin >> lockersCount;\n    vector<int> lockers(lockersCount);\n    for (int i = 0; i < lockersCount; i++) {\n        cin >> lockers[i];\n    }\n    everySecond(lockers);\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static void everySecond(int[] lockers) {\n        // Write your code here.\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int[] lockers = new int[in.nextInt()];\n        for (int i = 0; i < lockers.length; i++) {\n            lockers[i] = in.nextInt();\n        }\n        everySecond(lockers);\n    }\n}"
+ },
+ {
+  "externalId": "start-arr-07",
+  "title": "Is the Student Here",
+  "topic": "Array Basics",
+  "statement": "A list has the roll numbers of all students who came today. Check if one roll number is in it.",
+  "input": "First n, then n roll numbers, then the roll number to look for.",
+  "output": "Yes or No.",
+  "examples": [
+   {
+    "input": "4\n3 8 15 21\n15",
+    "output": "Yes"
+   },
+   {
+    "input": "3\n1 2 4\n3",
+    "output": "No"
+   }
+  ],
+  "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nbool isPresent(vector<int> present, int roll) {\n    // Write your code here.\n    return false; // change this line\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int presentCount;\n    cin >> presentCount;\n    vector<int> present(presentCount);\n    for (int i = 0; i < presentCount; i++) {\n        cin >> present[i];\n    }\n    int roll;\n    cin >> roll;\n    cout << (isPresent(present, roll) ? \"Yes\" : \"No\") << endl;\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static boolean isPresent(int[] present, int roll) {\n        // Write your code here.\n        return false; // change this line\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int[] present = new int[in.nextInt()];\n        for (int i = 0; i < present.length; i++) {\n            present[i] = in.nextInt();\n        }\n        int roll = in.nextInt();\n        System.out.println(isPresent(present, roll) ? \"Yes\" : \"No\");\n    }\n}"
+ },
+ {
+  "externalId": "start-arr-08",
+  "title": "Bonus Marks",
+  "topic": "Array Basics",
+  "statement": "The teacher gives everyone the same bonus, but nobody can have more than 100. Return the new marks.",
+  "input": "First n, then n marks, then the bonus.",
+  "output": "The new marks, with a space between them.",
+  "examples": [
+   {
+    "input": "3\n50 97 80\n5",
+    "output": "55 100 85"
+   },
+   {
+    "input": "2\n10 20\n0",
+    "output": "10 20"
+   }
+  ],
+  "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nvector<int> addBonus(vector<int> marks, int bonus) {\n    // Write your code here.\n    return {}; // change this line\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int marksCount;\n    cin >> marksCount;\n    vector<int> marks(marksCount);\n    for (int i = 0; i < marksCount; i++) {\n        cin >> marks[i];\n    }\n    int bonus;\n    cin >> bonus;\n    vector<int> answer = addBonus(marks, bonus);\n    for (int number : answer) {\n        cout << number << \" \";\n    }\n    cout << endl;\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static int[] addBonus(int[] marks, int bonus) {\n        // Write your code here.\n        return new int[0]; // change this line\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int[] marks = new int[in.nextInt()];\n        for (int i = 0; i < marks.length; i++) {\n            marks[i] = in.nextInt();\n        }\n        int bonus = in.nextInt();\n        for (int number : addBonus(marks, bonus)) {\n            System.out.print(number + \" \");\n        }\n        System.out.println();\n    }\n}"
+ },
+ {
+  "externalId": "start-arr-09",
+  "title": "Take Turns",
+  "topic": "Array Basics",
+  "statement": "Two groups of the same size form one line. The first of group a, the first of group b, the second of a, the second of b, and so on.",
+  "input": "First n and n numbers for group a, then n and n numbers for group b.",
+  "output": "The new line, with a space between the numbers.",
+  "examples": [
+   {
+    "input": "3\n1 2 3\n3\n7 8 9",
+    "output": "1 7 2 8 3 9"
+   },
+   {
+    "input": "1\n5\n1\n6",
+    "output": "5 6"
+   }
+  ],
+  "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nvector<int> takeTurns(vector<int> a, vector<int> b) {\n    // Write your code here.\n    return {}; // change this line\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int aCount;\n    cin >> aCount;\n    vector<int> a(aCount);\n    for (int i = 0; i < aCount; i++) {\n        cin >> a[i];\n    }\n    int bCount;\n    cin >> bCount;\n    vector<int> b(bCount);\n    for (int i = 0; i < bCount; i++) {\n        cin >> b[i];\n    }\n    vector<int> answer = takeTurns(a, b);\n    for (int number : answer) {\n        cout << number << \" \";\n    }\n    cout << endl;\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static int[] takeTurns(int[] a, int[] b) {\n        // Write your code here.\n        return new int[0]; // change this line\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int[] a = new int[in.nextInt()];\n        for (int i = 0; i < a.length; i++) {\n            a[i] = in.nextInt();\n        }\n        int[] b = new int[in.nextInt()];\n        for (int i = 0; i < b.length; i++) {\n            b[i] = in.nextInt();\n        }\n        for (int number : takeTurns(a, b)) {\n            System.out.print(number + \" \");\n        }\n        System.out.println();\n    }\n}"
+ },
+ {
+  "externalId": "start-arr-10",
+  "title": "Better than Yesterday",
+  "topic": "Array Basics",
+  "statement": "You write down how many pages you read each day. Count the days on which you read more than the day before.",
+  "input": "First n (at least 1), then n whole numbers.",
+  "output": "The number of better days.",
+  "examples": [
+   {
+    "input": "6\n10 12 9 9 15 20",
+    "output": "3"
+   },
+   {
+    "input": "1\n30",
+    "output": "0"
+   }
+  ],
+  "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint betterDays(vector<int> pages) {\n    // Write your code here.\n    return 0; // change this line\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int pagesCount;\n    cin >> pagesCount;\n    vector<int> pages(pagesCount);\n    for (int i = 0; i < pagesCount; i++) {\n        cin >> pages[i];\n    }\n    cout << betterDays(pages) << endl;\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static int betterDays(int[] pages) {\n        // Write your code here.\n        return 0; // change this line\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int[] pages = new int[in.nextInt()];\n        for (int i = 0; i < pages.length; i++) {\n            pages[i] = in.nextInt();\n        }\n        System.out.println(betterDays(pages));\n    }\n}"
+ },
+ {
+  "externalId": "start-arr-11",
+  "title": "Longest Rainy Spell",
+  "topic": "Array Basics",
+  "statement": "A list has the rain of every day in millimetres. A rainy day has more than 0. Find the most rainy days in a row.",
+  "input": "First n (at least 1), then n whole numbers.",
+  "output": "The length of the longest rainy spell.",
+  "examples": [
+   {
+    "input": "7\n3 0 5 1 2 0 4",
+    "output": "3"
+   },
+   {
+    "input": "2\n0 0",
+    "output": "0"
+   }
+  ],
+  "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint rainySpell(vector<int> rain) {\n    // Write your code here.\n    return 0; // change this line\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int rainCount;\n    cin >> rainCount;\n    vector<int> rain(rainCount);\n    for (int i = 0; i < rainCount; i++) {\n        cin >> rain[i];\n    }\n    cout << rainySpell(rain) << endl;\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static int rainySpell(int[] rain) {\n        // Write your code here.\n        return 0; // change this line\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int[] rain = new int[in.nextInt()];\n        for (int i = 0; i < rain.length; i++) {\n            rain[i] = in.nextInt();\n        }\n        System.out.println(rainySpell(rain));\n    }\n}"
+ },
+ {
+  "externalId": "start-arr-12",
+  "title": "Two Heaviest Bags",
+  "topic": "Array Basics",
+  "statement": "A lift can take two more bags. Find the weight of the two heaviest bags together. Go through the list only once.",
+  "input": "First n (at least 2), then n whole numbers.",
+  "output": "The sum of the two largest numbers.",
+  "examples": [
+   {
+    "input": "5\n12 30 7 25 18",
+    "output": "55"
+   },
+   {
+    "input": "3\n9 9 4",
+    "output": "18"
+   }
+  ],
+  "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint twoHeaviest(vector<int> bags) {\n    // Write your code here.\n    return 0; // change this line\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int bagsCount;\n    cin >> bagsCount;\n    vector<int> bags(bagsCount);\n    for (int i = 0; i < bagsCount; i++) {\n        cin >> bags[i];\n    }\n    cout << twoHeaviest(bags) << endl;\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static int twoHeaviest(int[] bags) {\n        // Write your code here.\n        return 0; // change this line\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int[] bags = new int[in.nextInt()];\n        for (int i = 0; i < bags.length; i++) {\n            bags[i] = in.nextInt();\n        }\n        System.out.println(twoHeaviest(bags));\n    }\n}"
+ },
+ {
+  "externalId": "start-arr-13",
+  "title": "Seats Taken per Row",
+  "topic": "Array Basics",
+  "statement": "A cinema plan has a 1 for a taken seat and a 0 for a free one. Count the taken seats of every row.",
+  "input": "First the rows and columns, then the plan.",
+  "output": "One number for each row, with a space between them.",
+  "examples": [
+   {
+    "input": "3 4\n1 0 1 1\n0 0 0 0\n1 1 1 1",
+    "output": "3 0 4"
+   },
+   {
+    "input": "1 2\n0 1",
+    "output": "1"
+   }
+  ],
+  "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nvector<int> takenSeats(vector<vector<int>> seats) {\n    // Write your code here.\n    return {}; // change this line\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    int rows, columns;\n    cin >> rows >> columns;\n    vector<vector<int>> seats(rows, vector<int>(columns));\n    for (int i = 0; i < rows; i++) {\n        for (int j = 0; j < columns; j++) {\n            cin >> seats[i][j];\n        }\n    }\n    vector<int> answer = takenSeats(seats);\n    for (int number : answer) {\n        cout << number << \" \";\n    }\n    cout << endl;\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static int[] takenSeats(int[][] seats) {\n        // Write your code here.\n        return new int[0]; // change this line\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int[][] seats = new int[in.nextInt()][in.nextInt()];\n        for (int i = 0; i < seats.length; i++) {\n            for (int j = 0; j < seats[i].length; j++) {\n                seats[i][j] = in.nextInt();\n            }\n        }\n        for (int number : takenSeats(seats)) {\n            System.out.print(number + \" \");\n        }\n        System.out.println();\n    }\n}"
+ },
+ {
+  "externalId": "start-str-01",
+  "title": "Letters without Spaces",
+  "topic": "String Basics",
+  "statement": "A sign maker is paid for every character, but not for spaces. Count the characters of a line that are not spaces.",
+  "input": "One line of text.",
+  "output": "The number of characters that are not spaces.",
+  "examples": [
+   {
+    "input": "Fresh hot tea",
+    "output": "11"
+   },
+   {
+    "input": "Open",
+    "output": "4"
+   }
+  ],
+  "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint countCharacters(string text) {\n    // Write your code here.\n    return 0; // change this line\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    string text;\n    getline(cin, text);\n    cout << countCharacters(text) << endl;\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static int countCharacters(String text) {\n        // Write your code here.\n        return 0; // change this line\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String text = in.nextLine();\n        System.out.println(countCharacters(text));\n    }\n}"
+ },
+ {
+  "externalId": "start-str-02",
+  "title": "Count the Vowels",
+  "topic": "String Basics",
+  "statement": "Count the vowels a, e, i, o and u in a line. Capital vowels count too.",
+  "input": "One line of text.",
+  "output": "The number of vowels.",
+  "examples": [
+   {
+    "input": "An apple a day",
+    "output": "5"
+   },
+   {
+    "input": "Sky",
+    "output": "0"
+   }
+  ],
+  "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint countVowels(string text) {\n    // Write your code here.\n    return 0; // change this line\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    string text;\n    getline(cin, text);\n    cout << countVowels(text) << endl;\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static int countVowels(String text) {\n        // Write your code here.\n        return 0; // change this line\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String text = in.nextLine();\n        System.out.println(countVowels(text));\n    }\n}"
+ },
+ {
+  "externalId": "start-str-03",
+  "title": "Shop Sign",
+  "topic": "String Basics",
+  "statement": "A narrow sign shows one letter on each line. Print a word that way.",
+  "input": "One word.",
+  "output": "One letter on each line.",
+  "examples": [
+   {
+    "input": "CAFE",
+    "output": "C\nA\nF\nE"
+   },
+   {
+    "input": "Hi",
+    "output": "H\ni"
+   }
+  ],
+  "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nvoid verticalSign(string word) {\n    // Write your code here.\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    string word;\n    cin >> word;\n    verticalSign(word);\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static void verticalSign(String word) {\n        // Write your code here.\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String word = in.next();\n        verticalSign(word);\n    }\n}"
+ },
+ {
+  "externalId": "start-str-04",
+  "title": "Shout It",
+  "topic": "String Basics",
+  "statement": "Print a line in capital letters without a ready-made function. Hint: a small letter minus 32 is its capital letter, and only a to z may change.",
+  "input": "One line of text.",
+  "output": "The same line in capital letters.",
+  "examples": [
+   {
+    "input": "We won 3 games",
+    "output": "WE WON 3 GAMES"
+   },
+   {
+    "input": "ok",
+    "output": "OK"
+   }
+  ],
+  "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nvoid shout(string text) {\n    // Write your code here.\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    string text;\n    getline(cin, text);\n    shout(text);\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static void shout(String text) {\n        // Write your code here.\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String text = in.nextLine();\n        shout(text);\n    }\n}"
+ },
+ {
+  "externalId": "start-str-05",
+  "title": "Find the Letter",
+  "topic": "String Basics",
+  "statement": "Count how often one letter appears in a word. Small and capital letters are different.",
+  "input": "One word and one letter.",
+  "output": "How often the letter appears.",
+  "examples": [
+   {
+    "input": "banana a",
+    "output": "3"
+   },
+   {
+    "input": "Data d",
+    "output": "0"
+   }
+  ],
+  "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint countLetter(string word, char letter) {\n    // Write your code here.\n    return 0; // change this line\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    string word;\n    cin >> word;\n    char letter;\n    cin >> letter;\n    cout << countLetter(word, letter) << endl;\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static int countLetter(String word, char letter) {\n        // Write your code here.\n        return 0; // change this line\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String word = in.next();\n        char letter = in.next().charAt(0);\n        System.out.println(countLetter(word, letter));\n    }\n}"
+ },
+ {
+  "externalId": "start-str-06",
+  "title": "File Name Maker",
+  "topic": "String Basics",
+  "statement": "File names should not have spaces. Print the line with a dash in place of every space.",
+  "input": "One line of text.",
+  "output": "The line with dashes.",
+  "examples": [
+   {
+    "input": "my first program",
+    "output": "my-first-program"
+   },
+   {
+    "input": "notes",
+    "output": "notes"
+   }
+  ],
+  "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nvoid fileName(string text) {\n    // Write your code here.\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    string text;\n    getline(cin, text);\n    fileName(text);\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static void fileName(String text) {\n        // Write your code here.\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String text = in.nextLine();\n        fileName(text);\n    }\n}"
+ },
+ {
+  "externalId": "start-str-07",
+  "title": "Initials",
+  "topic": "String Basics",
+  "statement": "Make initials from a full name: the first letter of every word, with a dot after each. One space stands between two words.",
+  "input": "One line: the full name.",
+  "output": "The initials.",
+  "examples": [
+   {
+    "input": "Asha Devi Rao",
+    "output": "A.D.R."
+   },
+   {
+    "input": "Kiran",
+    "output": "K."
+   }
+  ],
+  "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nvoid initials(string name) {\n    // Write your code here.\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    string name;\n    getline(cin, name);\n    initials(name);\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static void initials(String name) {\n        // Write your code here.\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String name = in.nextLine();\n        initials(name);\n    }\n}"
+ },
+ {
+  "externalId": "start-str-08",
+  "title": "Longest Word",
+  "topic": "String Basics",
+  "statement": "Find the length of the longest word in a line. One space stands between two words.",
+  "input": "One line of text.",
+  "output": "The length of the longest word.",
+  "examples": [
+   {
+    "input": "learn to write loops",
+    "output": "5"
+   },
+   {
+    "input": "a bb a",
+    "output": "2"
+   }
+  ],
+  "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint longestWord(string text) {\n    // Write your code here.\n    return 0; // change this line\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    string text;\n    getline(cin, text);\n    cout << longestWord(text) << endl;\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static int longestWord(String text) {\n        // Write your code here.\n        return 0; // change this line\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String text = in.nextLine();\n        System.out.println(longestWord(text));\n    }\n}"
+ },
+ {
+  "externalId": "start-str-09",
+  "title": "Echo",
+  "topic": "String Basics",
+  "statement": "In a cave every letter comes back once. Print every letter of a word twice.",
+  "input": "One word.",
+  "output": "The word with every letter doubled.",
+  "examples": [
+   {
+    "input": "hey",
+    "output": "hheeyy"
+   },
+   {
+    "input": "A",
+    "output": "AA"
+   }
+  ],
+  "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstring echo(string word) {\n    // Write your code here.\n    return \"\"; // change this line\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    string word;\n    cin >> word;\n    cout << echo(word) << endl;\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static String echo(String word) {\n        // Write your code here.\n        return \"\"; // change this line\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String word = in.next();\n        System.out.println(echo(word));\n    }\n}"
+ },
+ {
+  "externalId": "start-str-10",
+  "title": "Same Start and End",
+  "topic": "String Basics",
+  "statement": "Check if a word starts and ends with the same letter.",
+  "input": "One word in small letters.",
+  "output": "Yes or No.",
+  "examples": [
+   {
+    "input": "level",
+    "output": "Yes"
+   },
+   {
+    "input": "table",
+    "output": "No"
+   }
+  ],
+  "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nbool sameEnds(string word) {\n    // Write your code here.\n    return false; // change this line\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    string word;\n    cin >> word;\n    cout << (sameEnds(word) ? \"Yes\" : \"No\") << endl;\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static boolean sameEnds(String word) {\n        // Write your code here.\n        return false; // change this line\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String word = in.next();\n        System.out.println(sameEnds(word) ? \"Yes\" : \"No\");\n    }\n}"
+ },
+ {
+  "externalId": "start-str-11",
+  "title": "Secret Code",
+  "topic": "String Basics",
+  "statement": "Write a secret message: every letter becomes the next one in the alphabet, and z becomes a.",
+  "input": "One word in small letters.",
+  "output": "The secret word.",
+  "examples": [
+   {
+    "input": "code",
+    "output": "dpef"
+   },
+   {
+    "input": "jazz",
+    "output": "kbaa"
+   }
+  ],
+  "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstring encode(string word) {\n    // Write your code here.\n    return \"\"; // change this line\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    string word;\n    cin >> word;\n    cout << encode(word) << endl;\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static String encode(String word) {\n        // Write your code here.\n        return \"\"; // change this line\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String word = in.next();\n        System.out.println(encode(word));\n    }\n}"
+ },
+ {
+  "externalId": "start-str-12",
+  "title": "Digits in a Password",
+  "topic": "String Basics",
+  "statement": "Add all the digits that appear in a password. Hint: '7' - '0' is the number 7.",
+  "input": "One word.",
+  "output": "The sum of the digits, or 0 if there are none.",
+  "examples": [
+   {
+    "input": "ab12c9",
+    "output": "12"
+   },
+   {
+    "input": "hello",
+    "output": "0"
+   }
+  ],
+  "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint digitSum(string password) {\n    // Write your code here.\n    return 0; // change this line\n}\n\n// The rest is ready. You don't need to change it.\nint main() {\n    string password;\n    cin >> password;\n    cout << digitSum(password) << endl;\n    return 0;\n}",
+  "java": "import java.util.Scanner;\n\npublic class Main {\n\n    static int digitSum(String password) {\n        // Write your code here.\n        return 0; // change this line\n    }\n\n    // The rest is ready. You don't need to change it.\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String password = in.next();\n        System.out.println(digitSum(password));\n    }\n}"
+ }
+]

@@ -1,0 +1,64 @@
+@model LevelPreview
+
+<section class="section" id="levels" aria-labelledby="levelTitle">
+    <h2 class="section-title mb-3" id="levelTitle">Where are you now?</h2>
+    <nav class="level-pick" aria-label="Level">
+        @foreach (var level in Enum.GetValues<Level>())
+        {
+            var isOpen = level == Model.Level;
+            <a asp-action="Index" asp-route-level="@level" asp-fragment="levels"
+               class="@(isOpen ? "is-active" : null)" aria-current="@(isOpen ? "true" : null)">
+                <strong>@level.Title()</strong>
+                <span>@level.Description()</span>
+            </a>
+        }
+    </nav>
+</section>
+
+<section class="section" aria-labelledby="roadTitle">
+    <div class="section-head">
+        <h2 class="section-title" id="roadTitle">Your 90 days</h2>
+        <a class="btn-solid" asp-controller="Account" asp-action="Register" asp-route-level="@Model.Level">Start this plan</a>
+    </div>
+    <p>@Model.Total questions, @Model.PerDay on every solving day. Mondays prepare the week and Sundays revise it.</p>
+
+    <div class="row g-4 mt-1">
+        <div class="col-12 col-lg-5">
+            <ol class="road">
+                @foreach (var stop in Model.Stops)
+                {
+                    <li>
+                        <span class="road-days">@(stop.FirstDay == stop.LastDay ? $"Day {stop.FirstDay}" : $"Days {stop.FirstDay} to {stop.LastDay}")</span>
+                        <span class="road-topic">@stop.Topic</span>
+                        <span class="road-count">@stop.Count</span>
+                    </li>
+                }
+            </ol>
+        </div>
+        <div class="col-12 col-lg-7">
+            <div class="frame">
+                <div class="frame-head"><h3 class="frame-title">The first questions</h3></div>
+                <div class="surface">
+                    @foreach (var q in Model.FirstDay)
+                    {
+                        <div class="first-q">
+                            @if (q.Url != "")
+                            {
+                                <a class="q-title" href="@q.Url" target="_blank" rel="noopener">@q.Title</a>
+                            }
+                            else
+                            {
+                                <span class="q-title">@q.Title</span>
+                            }
+                            <span class="q-meta"><span>@q.Topic.Name</span><span>@q.Difficulty</span></span>
+                            @if (q.Practice is not null)
+                            {
+                                <partial name="_Practice" model="q" />
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

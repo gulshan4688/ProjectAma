@@ -1,0 +1,96 @@
+@model QuestionListViewModel
+@{
+    ViewData["Title"] = "Questions";
+    var f = Model.Filter;
+    var result = Model.Result;
+}
+
+<header class="page-head">
+    <div>
+        <h1 class="page-title">Questions</h1>
+        <p class="page-lead">Tick the boxes as you go. “Solo” or higher counts as solved, and the first tick plans a revision.</p>
+    </div>
+    <a class="btn-solid" asp-action="Add">Add question</a>
+</header>
+
+<form method="get" class="filters section" role="search">
+    <input type="search" name="search" value="@f.Search" placeholder="Title, topic, company, pattern or sheet number" aria-label="Search" />
+    <select name="topicId" aria-label="Topic">
+        <option value="">All topics</option>
+        @foreach (var topic in Model.Topics)
+        {
+            <option value="@topic.Id" selected="@(f.TopicId == topic.Id)">@topic.Name</option>
+        }
+    </select>
+    <select name="difficulty" aria-label="Difficulty">
+        <option value="">Any level</option>
+        @foreach (var level in Enum.GetValues<Difficulty>())
+        {
+            <option value="@level" selected="@(f.Difficulty == level)">@level</option>
+        }
+    </select>
+    <select name="status" aria-label="Status">
+        <option value="">Any status</option>
+        @foreach (var (value, text) in new[] { ("new", "Not started"), ("attempted", "Attempted"), ("solved", "Solved"), ("unsolved", "Not solved") })
+        {
+            <option value="@value" selected="@(f.Status == value)">@text</option>
+        }
+    </select>
+    <select name="revision" aria-label="Revision">
+        <option value="">Any revision</option>
+        @foreach (var (value, text) in new[] { ("due", "Due now"), ("overdue", "Overdue"), ("scheduled", "Scheduled"), ("none", "Not scheduled") })
+        {
+            <option value="@value" selected="@(f.Revision == value)">@text</option>
+        }
+    </select>
+    <select name="list" aria-label="List">
+        <option value="">Any list</option>
+        @foreach (var (value, text) in new[] { (ProblemList.StriverA2Z, "Striver A2Z"), (ProblemList.Blind75, "Blind 75"), (ProblemList.NeetCode150, "NeetCode 150"), (ProblemList.LeetCodePatterns, "LeetCode Patterns"), (ProblemList.NeetCodeAll, "NeetCode All"), (ProblemList.StarterPractice, "Starter practice"), (ProblemList.ProPicks, "Pro picks") })
+        {
+            <option value="@value" selected="@(f.List == value)">@text</option>
+        }
+    </select>
+    <select name="section" aria-label="Section">
+        <option value="">My plan and the rest</option>
+        @foreach (var (value, text) in new[] { ("plan", "In my plan"), ("extended", "Not in my plan"), ("own", "Added by me") })
+        {
+            <option value="@value" selected="@(f.Section == value)">@text</option>
+        }
+    </select>
+    <button type="submit" class="btn-ghost">Filter</button>
+    @if (Context.Request.QueryString.HasValue)
+    {
+        <a class="btn-ghost" asp-action="Index">Clear</a>
+    }
+</form>
+
+<div class="frame mt-3">
+    <div class="frame-head">
+        <h2 class="frame-title">@result.Total @(result.Total == 1 ? "question" : "questions")</h2>
+        <span class="frame-meta">Page @result.Page of @result.PageCount</span>
+    </div>
+    <div class="surface">
+        @if (result.Items.Count == 0)
+        {
+            <p class="day-note">Nothing matches. Clear a filter or add a question.</p>
+        }
+        else
+        {
+            <partial name="_QuestionList" model="result.Items" />
+        }
+    </div>
+</div>
+
+@if (result.PageCount > 1)
+{
+    <nav class="pager" aria-label="Pages">
+        @if (result.Page > 1)
+        {
+            <a class="btn-ghost btn-sm-x" asp-action="Index" asp-all-route-data="@Model.RouteForPage(result.Page - 1)">Previous</a>
+        }
+        @if (result.Page < result.PageCount)
+        {
+            <a class="btn-ghost btn-sm-x" asp-action="Index" asp-all-route-data="@Model.RouteForPage(result.Page + 1)">Next</a>
+        }
+    </nav>
+}

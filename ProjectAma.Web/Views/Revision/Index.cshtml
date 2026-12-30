@@ -1,0 +1,46 @@
+@model RevisionViewModel
+@{
+    ViewData["Title"] = "Revision";
+    var board = Model.Board;
+}
+
+<header class="page-head">
+    <div>
+        <h1 class="page-title">Revision</h1>
+        <p class="page-lead hang">“Revised” moves a question to the next gap. “Forgot” starts again from the first gap. The gaps are in Settings.</p>
+    </div>
+</header>
+
+<partial name="_RevisionGroup" model='("Overdue", board.Overdue, true)' />
+<partial name="_RevisionGroup" model='("Due today", board.DueToday, true)' />
+
+@if (board.Remaining == 0)
+{
+    <p class="section mb-0">
+        @(board.DoneToday.Count > 0
+            ? $"All done for today: {board.DoneToday.Count} revised."
+            : "Nothing is due today. Tick Saw, Once or Solo on a question and its first revision is planned.")
+    </p>
+}
+
+<partial name="_RevisionGroup" model='("Upcoming", board.Upcoming, false)' />
+
+@if (Model.History.Count > 0)
+{
+    <section class="section">
+        <div class="frame">
+            <div class="frame-head"><h2 class="frame-title">Recent history</h2></div>
+            <div class="surface form-body">
+                <ul class="history">
+                    @foreach (var revision in Model.History)
+                    {
+                        <li>
+                            <a asp-controller="Questions" asp-action="Details" asp-route-id="@revision.QuestionId">@revision.Question.Title</a>
+                            <span class="@(revision.Outcome == RevisionOutcome.Forgot ? "is-overdue" : null)">@revision.RevisedOn.Text(), @(revision.Outcome == RevisionOutcome.Forgot ? "forgot" : "revised")</span>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </section>
+}

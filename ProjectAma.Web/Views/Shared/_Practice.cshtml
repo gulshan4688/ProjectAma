@@ -1,0 +1,41 @@
+@model Question
+@{
+    var p = Model.Practice!;
+}
+@* A starter question without a link: the text in one dropdown, the code in the other.
+   The code is only for copying. The user fills in the empty function in their own editor. *@
+<div class="practice">
+    <details>
+        <summary>Question and examples</summary>
+        <div class="practice-body">
+            <p>@p.Statement</p>
+            <dl class="io">
+                <dt>Input</dt><dd>@p.Input</dd>
+                <dt>Output</dt><dd>@p.Output</dd>
+            </dl>
+            @foreach (var (example, index) in p.Examples.Select((e, i) => (e, i + 1)))
+            {
+                <div class="example">
+                    <div><span class="example-label">Input @index</span><pre>@example.Input</pre></div>
+                    <div><span class="example-label">Output @index</span><pre>@example.Output</pre></div>
+                </div>
+            }
+        </div>
+    </details>
+    <details>
+        <summary>Code with an empty function</summary>
+        <div class="practice-body code-tabs">
+            <p>Copy the code into your editor and write the function. Then run it with the examples.</p>
+            <div class="code-bar">
+                <fieldset class="segmented">
+                    <legend class="visually-hidden">Language</legend>
+                    <label><input type="radio" name="lang-@Model.Id" value="cpp" checked data-lang /> C++</label>
+                    <label><input type="radio" name="lang-@Model.Id" value="java" data-lang /> Java</label>
+                </fieldset>
+                <button type="button" class="btn-ghost btn-sm-x" data-copy>Copy code</button>
+            </div>
+            <pre class="code-block" data-code="cpp" tabindex="0" aria-label="C++ code">@p.Cpp</pre>
+            <pre class="code-block" data-code="java" tabindex="0" aria-label="Java code">@p.Java</pre>
+        </div>
+    </details>
+</div>

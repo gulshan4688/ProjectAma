@@ -1,0 +1,39 @@
+@model (string Title, IReadOnlyList<QuestionRow> Rows, bool CanRevise)
+@if (Model.Rows.Count > 0)
+{
+    <section class="section">
+        <div class="frame">
+            <div class="frame-head">
+                <h2 class="frame-title">@Model.Title</h2>
+                <span class="frame-meta">@Model.Rows.Count</span>
+            </div>
+            <div class="surface">
+                @foreach (var row in Model.Rows)
+                {
+                    <article class="rev-row">
+                        <div>
+                            <a class="q-title" asp-controller="Questions" asp-action="Details" asp-route-id="@row.Question.Id">@row.Question.Title</a>
+                            <span class="q-meta">
+                                <span>@row.Question.Topic.Name</span>
+                                <span>@row.Question.Difficulty</span>
+                                @if (row.Question.Url != "")
+                                {
+                                    <a href="@row.Question.Url" target="_blank" rel="noopener">@WebExtensions.SiteName(row.Question.Url)</a>
+                                }
+                                <span>@(row.Progress.RevisionCount == 0 ? "First revision" : $"Revised {row.Progress.RevisionCount} times")</span>
+                            </span>
+                        </div>
+                        <span class="rev-date">@row.Progress.NextRevision!.Value.Text()</span>
+                        @if (Model.CanRevise)
+                        {
+                            <form asp-action="Done" asp-route-id="@row.Question.Id" method="post" class="btn-row">
+                                <button type="submit" name="outcome" value="@RevisionOutcome.Recalled" class="btn-solid btn-sm-x">Revised</button>
+                                <button type="submit" name="outcome" value="@RevisionOutcome.Forgot" class="btn-ghost btn-sm-x">Forgot</button>
+                            </form>
+                        }
+                    </article>
+                }
+            </div>
+        </div>
+    </section>
+}

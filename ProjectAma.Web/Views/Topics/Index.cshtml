@@ -1,0 +1,39 @@
+@model List<TopicSummary>
+@{
+    ViewData["Title"] = "Topics";
+}
+
+<header class="page-head">
+    <div>
+        <h1 class="page-title">Topics</h1>
+        <p class="page-lead">A question bank by topic with its own ticks and notes. Nothing here changes your 90-day plan.</p>
+    </div>
+</header>
+
+<section class="section">
+    <div class="frame">
+        <div class="surface link-grid">
+            @foreach (var item in Model)
+            {
+                <a asp-action="Details" asp-route-id="@item.Topic.Id"><span>@item.Topic.Name</span><small>@item.Solved / @item.Total</small></a>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="section form-narrow">
+    <div class="frame">
+        <div class="frame-head"><h2 class="frame-title">Add your own topic</h2></div>
+        <div class="surface">
+            <form asp-action="Add" method="post" class="form-body">
+                <div class="field">
+                    <label for="topicName">Name</label>
+                    <span class="field-row">
+                        <input id="topicName" name="name" maxlength="50" required placeholder="Segment Tree" />
+                        <button type="submit" class="btn-ghost">Add</button>
+                    </span>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>

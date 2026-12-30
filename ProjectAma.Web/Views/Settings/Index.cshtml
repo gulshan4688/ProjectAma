@@ -1,0 +1,115 @@
+@model SettingsViewModel
+@{
+    ViewData["Title"] = "Settings";
+}
+
+<header class="page-head">
+    <div>
+        <h1 class="page-title">Settings</h1>
+        <p class="page-lead">Logged in as @User.Identity!.Name</p>
+    </div>
+</header>
+
+<section class="section">
+    <div class="frame">
+        <div class="frame-head"><h2 class="frame-title">Plan, revision and targets</h2></div>
+        <div class="surface">
+            <form asp-action="Index" method="post" class="form-body form-grid">
+                <fieldset class="field level-radio">
+                    <legend>Your level</legend>
+                    <div>
+                    @foreach (var level in Enum.GetValues<Level>())
+                    {
+                        <label>
+                            <input type="radio" name="Level" value="@level" checked="@(Model.Level == level)" />
+                            <span><strong>@level.Title()</strong> @level.Description()</span>
+                        </label>
+                    }
+                    </div>
+                    <span class="hint">A new level brings its own plan and question targets. Your ticks and notes stay.</span>
+                    <span asp-validation-for="Level"></span>
+                </fieldset>
+
+                <div class="field">
+                    <label asp-for="StartDate"></label>
+                    <input asp-for="StartDate" />
+                    <span asp-validation-for="StartDate"></span>
+                </div>
+                <div class="field">
+                    <label asp-for="Intervals"></label>
+                    <input asp-for="Intervals" />
+                    <span asp-validation-for="Intervals"></span>
+                </div>
+                <div class="field">
+                    <label asp-for="DailyQuestions"></label>
+                    <input asp-for="DailyQuestions" />
+                    <span asp-validation-for="DailyQuestions"></span>
+                </div>
+                <div class="field">
+                    <label asp-for="WeeklyQuestions"></label>
+                    <input asp-for="WeeklyQuestions" />
+                    <span asp-validation-for="WeeklyQuestions"></span>
+                </div>
+                <div class="field">
+                    <label asp-for="DailyRevisions"></label>
+                    <input asp-for="DailyRevisions" />
+                    <span asp-validation-for="DailyRevisions"></span>
+                </div>
+                <div class="field">
+                    <label asp-for="WeeklyRevisions"></label>
+                    <input asp-for="WeeklyRevisions" />
+                    <span asp-validation-for="WeeklyRevisions"></span>
+                </div>
+                <button type="submit" class="btn-solid">Save settings</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+@if (Model.Hidden.Count > 0)
+{
+    <section class="section">
+        <div class="frame">
+            <div class="frame-head"><h2 class="frame-title">Hidden questions</h2><span class="frame-meta">@Model.Hidden.Count</span></div>
+            <div class="surface form-body">
+                <ul class="history">
+                    @foreach (var q in Model.Hidden)
+                    {
+                        <li>
+                            <span>@q.Title</span>
+                            <form asp-controller="Questions" asp-action="Hide" asp-route-id="@q.Id" asp-route-hidden="false" method="post">
+                                <button type="submit" class="btn-ghost btn-sm-x">Show again</button>
+                            </form>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </section>
+}
+
+<section class="section">
+    <div class="frame">
+        <div class="frame-head"><h2 class="frame-title">Your data</h2></div>
+        <div class="surface form-body">
+            <div class="d-flex gap-2 flex-wrap">
+                <a class="btn-ghost" asp-action="Export">Export JSON</a>
+                <a class="btn-ghost" asp-controller="Import" asp-action="Index">Import from the old app</a>
+                <a class="btn-ghost" asp-action="Password">Change password</a>
+            </div>
+            <form asp-action="Reset" method="post" class="field">
+                <label for="confirm">Reset all progress, notes, revisions, and the questions and topics you added</label>
+                <span class="field-row">
+                    <input id="confirm" name="confirm" placeholder="Type RESET" autocomplete="off" />
+                    <button type="submit" class="btn-ghost is-danger">Reset</button>
+                </span>
+                <span class="hint">This can't be undone. Export first.</span>
+            </form>
+            <p class="mb-0"><a class="is-danger" asp-action="Delete">Delete my account</a></p>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

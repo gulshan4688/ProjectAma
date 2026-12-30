@@ -1,0 +1,32 @@
+@model DeleteAccountViewModel
+@{
+    ViewData["Title"] = "Delete account";
+}
+
+<header class="page-head">
+    <div>
+        <h1 class="page-title">Delete account</h1>
+        <p class="page-lead">Your login, progress, notes, revisions and added questions are deleted for good.</p>
+    </div>
+</header>
+
+<section class="section form-narrow">
+    <div class="frame">
+        <div class="surface">
+            <form asp-action="Delete" method="post" class="form-body">
+                <div asp-validation-summary="ModelOnly"></div>
+                <div class="field">
+                    <label asp-for="Password"></label>
+                    <input asp-for="Password" autocomplete="current-password" />
+                    <span asp-validation-for="Password"></span>
+                </div>
+                <button type="submit" class="btn-ghost is-danger justify-content-center">Delete my account</button>
+                <p class="form-note"><a asp-action="Index">Back to settings</a></p>
+            </form>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
