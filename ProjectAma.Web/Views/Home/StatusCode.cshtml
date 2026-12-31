@@ -1,6 +1,13 @@
 @model int
 @{
-    ViewData["Title"] = Model == 404 ? "Page not found" : "Error";
+    var (heading, text) = Model switch
+    {
+        404 => ("Page not found", "This page doesn't exist, or it belongs to another account."),
+        429 => ("Too many tries", "This was tried too often from your network. Wait a while and try again."),
+        _ => ("That didn't work", $"The server answered with status {Model}. Go back and try again.")
+    };
+
+    ViewData["Title"] = Model == 404 ? heading : "Error";
 }
 
 <div class="pad rise">
@@ -9,12 +16,8 @@
 <div class="block-tight"><hr class="rule" /></div>
 <header class="page-head">
     <div>
-        <h1 class="title">@(Model == 404 ? "Page not found" : "That didn't work")</h1>
-        <p class="lead">
-            @(Model == 404
-                ? "This page doesn't exist, or it belongs to another account."
-                : $"The server answered with status {Model}. Go back and try again.")
-        </p>
+        <h1 class="title">@heading</h1>
+        <p class="lead">@text</p>
     </div>
     <a class="btn btn-metal" asp-controller="Home" asp-action="Index">Back to the start @Icons.Svg("arrow-up-right")</a>
 </header>

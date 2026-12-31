@@ -16,6 +16,9 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllersWithViews();
 
+// Like the login cookie: over https the browser never sends it on an open connection.
+builder.Services.AddAntiforgery(options => options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest);
+
 // EnableRetryOnFailure: a cloud database can drop a connection for a moment. EF Core then tries again.
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"),
@@ -56,8 +59,14 @@ builder.Services.AddRateLimiter(options =>
 {
     options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
     options.OnRejected = async (context, cancellationToken) =>
-        await context.HttpContext.Response.WriteAsync(
-            "You have used all AI answers for this hour. Try again later.", cancellationToken);
+    {
+        // site.js shows this text. Forms get no text here, so they end on the site's own error page.
+        if (context.HttpContext.Request.Path.StartsWithSegments("/Ai"))
+            await context.HttpContext.Response.WriteAsync(
+                "You have used all AI answers for this hour. Try again later.", cancellationToken);
+    };
+
+    options.AddAccountLimits(builder.Configuration);
 
     options.AddPolicy("ai", context => RateLimitPartition.GetFixedWindowLimiter(
         context.User.Identity?.IsAuthenticated == true ? context.User.GetUserId() : "anonymous",
@@ -90,13 +99,14 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
+app.UseSecurityHeaders();
 app.UseStatusCodePagesWithReExecute("/Home/StatusCode/{0}");
 app.UseHttpsRedirection();
 app.UseRouting();
 
 app.UseAuthentication(); // who are you?
 app.UseAuthorization();  // are you allowed?
-app.UseRateLimiter();    // after authentication, because the limit is per user
+app.UseRateLimiter();    // after authentication, because the AI limit is per user
 
 app.MapStaticAssets();
 app.MapHealthChecks("/health");

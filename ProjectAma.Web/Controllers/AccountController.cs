@@ -1,9 +1,11 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using ProjectAma.core.Entities;
 using ProjectAma.Infrastructure.Identity;
 using ProjectAma.Infrastructure.Services;
 using ProjectAma.Web.Models;
+using ProjectAma.Web.Services;
 
 namespace ProjectAma.Web.Controllers;
 
@@ -19,6 +21,7 @@ public class AccountController(UserManager<AppUser> userManager,
 
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [EnableRateLimiting(Protection.SignUp)]
     public async Task<IActionResult> Register(RegisterViewModel model)
     {
         if (!ModelState.IsValid)
@@ -58,6 +61,7 @@ public class AccountController(UserManager<AppUser> userManager,
 
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [EnableRateLimiting(Protection.LogIn)]
     public async Task<IActionResult> Login(LoginViewModel model)
     {
         if (!ModelState.IsValid)

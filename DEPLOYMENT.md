@@ -75,6 +75,12 @@ The test step was added by hand. If you save the Deployment Center again, check 
 1. Open `/health`. It answers `Healthy` when the site can reach the database.
 2. Register, tick a box, log out, log in again. The tick must still be there.
 
+## Limits against bots
+
+One address can create 10 accounts an hour and try to log in 30 times in 10 minutes. The whole site takes 200 new
+accounts a day. To change a number, add `Limits__SignUpsPerHour`, `Limits__LoginsPerTenMinutes` or
+`Limits__SignUpsPerDay` to the web app's environment variables. The counting starts again when the site restarts.
+
 ## What the free plans mean
 
 - The free database sleeps after 15 minutes without visitors, and the free website sleeps too. The first visit after

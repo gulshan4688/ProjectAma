@@ -30,6 +30,10 @@ public class HomeController(DashboardService dashboard, PlanService plan) : Cont
     // [FromRoute]: after a failed POST the form is still there, and its "id" would win otherwise.
     public new IActionResult StatusCode([FromRoute] int id)
     {
+        // Anyone can type this address. A number that is no error code would break the answer.
+        if (id is < 400 or > 599)
+            id = StatusCodes.Status404NotFound;
+
         Response.StatusCode = id;
         return View(id);
     }

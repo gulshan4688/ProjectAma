@@ -36,6 +36,7 @@ public class SiteFactory : WebApplicationFactory<Program>, IAsyncLifetime
     {
         builder.UseSetting("Database:PrepareOnStartup", "false");
         builder.UseSetting("Claude:RequestsPerHour", "2");
+        builder.UseSetting("Limits:SignUpsPerHour", "1000"); // the tests register many users from one address
 
         builder.ConfigureServices(services =>
         {
@@ -72,7 +73,7 @@ public partial class WebTests(SiteFactory site) : IClassFixture<SiteFactory>
         AllowAutoRedirect = false
     });
 
-    private static async Task<HttpResponseMessage> PostAsync(HttpClient client, string tokenPage, string url,
+    internal static async Task<HttpResponseMessage> PostAsync(HttpClient client, string tokenPage, string url,
                                                              Dictionary<string, string> fields)
     {
         var html = await client.GetStringAsync(tokenPage);
