@@ -4,36 +4,30 @@
 }
 
 <header class="page-head">
-    <div>
-        <h1 class="page-title">Topics</h1>
-        <p class="page-lead">A question bank by topic with its own ticks and notes. Nothing here changes your 90-day plan.</p>
+    <div class="rise">
+        <h1 class="title">Topics</h1>
+        <p class="lead">A question bank by topic with its own ticks and notes. Nothing here changes your <span class="nowrap">90-day plan.</span></p>
     </div>
 </header>
 
-<section class="section">
-    <div class="frame">
-        <div class="surface link-grid">
-            @foreach (var item in Model)
-            {
-                <a asp-action="Details" asp-route-id="@item.Topic.Id"><span>@item.Topic.Name</span><small>@item.Solved / @item.Total</small></a>
-            }
-        </div>
-    </div>
-</section>
+<hr class="rule" />
+<div class="link-grid">
+    @foreach (var item in Model)
+    {
+        <a asp-action="Details" asp-route-id="@item.Topic.Id"><span>@item.Topic.Name</span><small>@item.Solved / @item.Total</small><i style="width:@(item.Total == 0 ? 0 : item.Solved * 100 / item.Total)%"></i></a>
+    }
+</div>
 
-<section class="section form-narrow">
-    <div class="frame">
-        <div class="frame-head"><h2 class="frame-title">Add your own topic</h2></div>
-        <div class="surface">
-            <form asp-action="Add" method="post" class="form-body">
-                <div class="field">
-                    <label for="topicName">Name</label>
-                    <span class="field-row">
-                        <input id="topicName" name="name" maxlength="50" required placeholder="Segment Tree" />
-                        <button type="submit" class="btn-ghost">Add</button>
-                    </span>
-                </div>
-            </form>
+<section class="block" aria-labelledby="addTitle">
+    <div class="block-head"><h2 class="h2" id="addTitle">Add your own topic</h2></div>
+    <form asp-action="Add" method="post" class="form form-grid pad">
+        <div class="field">
+            <label for="topicName">Name</label>
+            <span class="field-row">
+                <input id="topicName" name="name" maxlength="50" required placeholder="Segment Tree" />
+                <button type="submit" class="btn">Add</button>
+            </span>
         </div>
-    </div>
+        <span class="field"></span>
+    </form>
 </section>

@@ -8,9 +8,10 @@
 }
 
 <header class="page-head">
-    <div>
-        <h1 class="page-title page-title-sm">@q.Title</h1>
-        <p class="q-meta q-meta-lg">
+    <div class="rise">
+        <a class="crumb" asp-action="Index">@Icons.Svg("arrow-left") Questions</a>
+        <h1 class="title">@q.Title</h1>
+        <p class="meta meta-lg">
             <span>@q.Topic.Name</span>
             <span>@q.Difficulty</span>
             @if (Model.Row.PlanDay is not null)
@@ -28,7 +29,7 @@
         </p>
         @if (q.Companies.Count > 0)
         {
-            <p class="q-meta">
+            <p class="meta" style="margin-top:6px">
                 Asked by
                 @foreach (var company in q.Companies)
                 {
@@ -37,135 +38,129 @@
             </p>
         }
     </div>
-    <div class="d-flex gap-2 flex-wrap">
-        @if (q.Url != "")
-        {
-            <a class="btn-solid" href="@q.Url" target="_blank" rel="noopener">Open on @WebExtensions.SiteName(q.Url)</a>
-        }
+    <div class="row-gap">
         @if (!string.IsNullOrEmpty(q.AlternateUrl))
         {
-            <a class="btn-ghost" href="@q.AlternateUrl" target="_blank" rel="noopener">@WebExtensions.SiteName(q.AlternateUrl)</a>
+            <a class="btn" href="@q.AlternateUrl" target="_blank" rel="noopener">@WebExtensions.SiteName(q.AlternateUrl)</a>
+        }
+        @if (q.Url != "")
+        {
+            <a class="btn btn-metal" href="@q.Url" target="_blank" rel="noopener">Open on @WebExtensions.SiteName(q.Url) @Icons.Svg("arrow-up-right")</a>
         }
     </div>
 </header>
 
-<section class="section" aria-labelledby="stagesTitle">
-    <div class="frame" data-question="@q.Id">
-        <div class="frame-head">
-            <h2 class="frame-title" id="stagesTitle">Progress <span class="tag" data-solved hidden="@(!p.IsSolved)">Solved</span></h2>
-            @if (p.SolvedOn is not null)
-            {
-                <span class="frame-meta">First solved @p.SolvedOn.Value.Text()</span>
-            }
-        </div>
-        <div class="surface stage-list">
-            @foreach (var label in StageLabels.All)
-            {
-                <label class="check">
-                    <input type="checkbox" data-stage="@((int)label.Stage)" data-url="@Url.Action("Stage", "Progress")"
-                           checked="@p.Stages.HasFlag(label.Stage)" />
-                    @label.Name
-                </label>
-            }
-        </div>
+<section aria-labelledby="stagesTitle" data-question="@q.Id">
+    <hr class="rule" />
+    <div class="block-head" style="margin:22px 0">
+        <h2 class="h3" id="stagesTitle">Progress <span class="tag" data-solved hidden="@(!p.IsSolved)">Solved</span></h2>
+        @if (p.SolvedOn is not null)
+        {
+            <span class="label">First solved @p.SolvedOn.Value.Text()</span>
+        }
+    </div>
+    <div class="stages">
+        @foreach (var label in StageLabels.All)
+        {
+            <label>
+                <input type="checkbox" data-stage="@((int)label.Stage)" data-url="@Url.Action("Stage", "Progress")"
+                       checked="@p.Stages.HasFlag(label.Stage)" />
+                <span>@label.Name</span>
+            </label>
+        }
     </div>
 </section>
 
 @if (q.Practice is not null)
 {
-    <section class="section" aria-labelledby="practiceTitle">
-        <div class="frame">
-            <div class="frame-head"><h2 class="frame-title" id="practiceTitle">Practice yourself</h2></div>
-            <div class="surface"><partial name="_Practice" model="q" /></div>
+    <section aria-labelledby="practiceTitle">
+        <hr class="rule" />
+        <div class="block pad">
+            <h2 class="h2" id="practiceTitle" style="margin-bottom:14px">Practice yourself</h2>
+            <partial name="_Practice" model="q" />
         </div>
     </section>
 }
 
-<div class="row g-3 section">
-    <div class="col-12 col-lg-7">
-        <section class="frame" aria-labelledby="notesTitle">
-            <div class="frame-head"><h2 class="frame-title" id="notesTitle">Notes</h2></div>
-            <div class="surface">
-                <form asp-action="Notes" asp-route-id="@q.Id" method="post" class="form-body">
-                    <div class="field">
-                        <label for="pattern">Pattern</label>
-                        <input id="pattern" name="pattern" value="@p.Pattern" maxlength="120" placeholder="Sliding window, two heaps..." />
-                    </div>
-                    <div class="field">
-                        <label for="notes">Approach, mistakes, complexity</label>
-                        <textarea id="notes" name="notes" rows="9" maxlength="20000">@p.Notes</textarea>
-                    </div>
-                    <button type="submit" class="btn-solid">Save notes</button>
+<hr class="rule" />
+<div class="split">
+    <section aria-labelledby="notesTitle">
+        <h2 class="h2 split-title" id="notesTitle">Notes</h2>
+        <form asp-action="Notes" asp-route-id="@q.Id" method="post" class="form">
+            <div class="field">
+                <label for="pattern">Pattern</label>
+                <input id="pattern" name="pattern" value="@p.Pattern" maxlength="120" placeholder="Sliding window, two heaps..." />
+            </div>
+            <div class="field">
+                <label for="notes">Approach, mistakes, complexity</label>
+                <textarea id="notes" name="notes" rows="11" maxlength="20000">@p.Notes</textarea>
+            </div>
+            <div><button type="submit" class="btn btn-primary">Save notes</button></div>
+        </form>
+    </section>
+
+    <section aria-labelledby="revisionTitle" data-question="@q.Id">
+        <div class="split-title">
+            <h2 class="h2" id="revisionTitle">Revision</h2>
+            <span class="label @nextCss" data-next>@nextText</span>
+        </div>
+        <div class="form">
+            <div class="row-gap">
+                <form asp-controller="Revision" asp-action="Done" asp-route-id="@q.Id" method="post">
+                    <input type="hidden" name="outcome" value="@RevisionOutcome.Recalled" />
+                    <input type="hidden" name="returnUrl" value="@Url.Action("Details", new { id = q.Id })" />
+                    <button type="submit" class="btn btn-primary">Mark revised</button>
+                </form>
+                <form asp-controller="Revision" asp-action="Done" asp-route-id="@q.Id" method="post">
+                    <input type="hidden" name="outcome" value="@RevisionOutcome.Forgot" />
+                    <input type="hidden" name="returnUrl" value="@Url.Action("Details", new { id = q.Id })" />
+                    <button type="submit" class="btn">Forgot</button>
                 </form>
             </div>
-        </section>
-    </div>
 
-    <div class="col-12 col-lg-5">
-        <section class="frame" aria-labelledby="revisionTitle" data-question="@q.Id">
-            <div class="frame-head">
-                <h2 class="frame-title" id="revisionTitle">Revision</h2>
-                <span class="frame-meta @nextCss" data-next>@nextText</span>
-            </div>
-            <div class="surface form-body">
-                <div class="d-flex gap-2">
-                    <form asp-controller="Revision" asp-action="Done" asp-route-id="@q.Id" method="post">
-                        <input type="hidden" name="outcome" value="@RevisionOutcome.Recalled" />
-                        <input type="hidden" name="returnUrl" value="@Url.Action("Details", new { id = q.Id })" />
-                        <button type="submit" class="btn-solid btn-sm-x">Mark revised</button>
-                    </form>
-                    <form asp-controller="Revision" asp-action="Done" asp-route-id="@q.Id" method="post">
-                        <input type="hidden" name="outcome" value="@RevisionOutcome.Forgot" />
-                        <input type="hidden" name="returnUrl" value="@Url.Action("Details", new { id = q.Id })" />
-                        <button type="submit" class="btn-ghost btn-sm-x">Forgot</button>
-                    </form>
-                </div>
+            <form asp-action="NextRevision" asp-route-id="@q.Id" method="post" class="field">
+                <label for="nextDate">Next revision date</label>
+                <span class="field-row">
+                    <input type="date" id="nextDate" name="date" value="@p.NextRevision?.ToString("yyyy-MM-dd")" />
+                    <button type="submit" class="btn">Save</button>
+                </span>
+                <span class="hint">Leave it empty to stop revising this question.</span>
+            </form>
 
-                <form asp-action="NextRevision" asp-route-id="@q.Id" method="post" class="field">
-                    <label for="nextDate">Next revision date</label>
-                    <span class="field-row">
-                        <input type="date" id="nextDate" name="date" value="@p.NextRevision?.ToString("yyyy-MM-dd")" />
-                        <button type="submit" class="btn-ghost">Save</button>
-                    </span>
-                    <span class="hint">Leave it empty to stop revising this question.</span>
-                </form>
+            <form asp-action="Move" asp-route-id="@q.Id" method="post" class="field">
+                <label for="planDay">Plan day (1 to 90)</label>
+                <span class="field-row">
+                    <input type="number" id="planDay" name="day" min="1" max="90" value="@(p.PlanDay ?? Model.Row.PlanDay)" />
+                    <button type="submit" class="btn">Move</button>
+                </span>
+                <span class="hint">@(q.PlanPosition() is null ? "Leave it empty to keep it out of the plan." : "Leave it empty to put it back on its normal day.")</span>
+            </form>
 
-                <form asp-action="Move" asp-route-id="@q.Id" method="post" class="field">
-                    <label for="planDay">Plan day (1 to 90)</label>
-                    <span class="field-row">
-                        <input type="number" id="planDay" name="day" min="1" max="90" value="@(p.PlanDay ?? Model.Row.PlanDay)" />
-                        <button type="submit" class="btn-ghost">Move</button>
-                    </span>
-                    <span class="hint">@(q.PlanPosition() is null ? "Leave it empty to keep it out of the plan." : "Leave it empty to put it back on its normal day.")</span>
-                </form>
-
-                @if (Model.Revisions.Count > 0)
-                {
-                    <ul class="history">
-                        @foreach (var revision in Model.Revisions)
-                        {
-                            <li><span>@revision.RevisedOn.Text()</span><span class="@(revision.Outcome == RevisionOutcome.Forgot ? "is-overdue" : null)">@(revision.Outcome == RevisionOutcome.Forgot ? "Forgot" : "Revised")</span></li>
-                        }
-                    </ul>
-                }
-            </div>
-        </section>
-    </div>
+            @if (Model.Revisions.Count > 0)
+            {
+                <ul class="rows" style="--row-pad:0px">
+                    @foreach (var revision in Model.Revisions)
+                    {
+                        <li class="row row-2"><span>@revision.RevisedOn.Text()</span><span class="@(revision.Outcome == RevisionOutcome.Forgot ? "is-overdue" : null)">@(revision.Outcome == RevisionOutcome.Forgot ? "Forgot" : "Revised")</span></li>
+                    }
+                </ul>
+            }
+        </div>
+    </section>
 </div>
 
-<section class="section" aria-labelledby="aiTitle">
-    <div class="section-head">
-        <h2 class="section-title" id="aiTitle">Ask Claude</h2>
-    </div>
-    @if (!Model.AiEnabled)
-    {
-        <p>AI help is switched off, because no Claude API key is set on this server.</p>
-    }
-    else
-    {
-        <div class="frame">
-            <div class="surface">
-                <form class="form-body" id="aiForm" data-url="@Url.Action("Ask", "Ai")" data-question-id="@q.Id">
+<section aria-labelledby="aiTitle">
+    <hr class="rule" />
+    <div class="block">
+        <div class="block-head"><h2 class="h2" id="aiTitle">Ask Claude</h2></div>
+        @if (!Model.AiEnabled)
+        {
+            <p class="pad">AI help is switched off, because no Claude API key is set on this server.</p>
+        }
+        else
+        {
+            <div class="ask" id="ask">
+                <form class="form" id="aiForm" data-url="@Url.Action("Ask", "Ai")" data-question-id="@q.Id">
                     <div class="field">
                         <label for="aiCode">Your code</label>
                         <textarea id="aiCode" name="code" rows="8" class="is-code" maxlength="20000" spellcheck="false" placeholder="Needed for a review, optional for the rest"></textarea>
@@ -174,31 +169,32 @@
                         <label for="aiMessage">What did you try, or what is unclear?</label>
                         <input id="aiMessage" name="message" maxlength="2000" />
                     </div>
-                    <div class="d-flex gap-2 flex-wrap">
-                        <button type="submit" class="btn-solid" value="@AiMode.Hint">Give me a hint</button>
-                        <button type="submit" class="btn-ghost" value="@AiMode.Explain">Explain it</button>
-                        <button type="submit" class="btn-ghost" value="@AiMode.Review">Review my code</button>
+                    <div class="row-gap">
+                        <button type="submit" class="btn btn-primary" value="@AiMode.Hint">Give me a hint</button>
+                        <button type="submit" class="btn" value="@AiMode.Explain">Explain it</button>
+                        <button type="submit" class="btn" value="@AiMode.Review">Review my code</button>
                     </div>
                 </form>
                 <div class="ai-answer" id="aiAnswer" aria-live="polite" hidden></div>
             </div>
-        </div>
-        <p class="hint mt-2">Your code and message are sent to Anthropic's API to get an answer. They are not saved here.</p>
-    }
+            <p class="hint pad" style="margin-top:14px">Your code and message are sent to Anthropic's API to get an answer. They are not saved here.</p>
+        }
+    </div>
+    <hr class="rule" />
 </section>
 
-<section class="section d-flex gap-2 flex-wrap">
+<div class="row-gap pad" style="padding-block:24px 40px">
     @if (Model.IsOwn)
     {
-        <a class="btn-ghost btn-sm-x" asp-action="Edit" asp-route-id="@q.Id">Edit question</a>
-        <form asp-action="Delete" asp-route-id="@q.Id" method="post" data-confirm="Delete this question with its progress and notes? This can't be undone.">
-            <button type="submit" class="btn-ghost btn-sm-x is-danger">Delete question</button>
+        <a class="btn btn-sm" asp-action="Edit" asp-route-id="@q.Id">Edit question</a>
+        <form asp-action="Delete" asp-route-id="@q.Id" method="post" data-confirm="This deletes the question with its progress and notes. It can't be undone.">
+            <button type="submit" class="btn btn-sm btn-danger">@Icons.Svg("trash") Delete question</button>
         </form>
     }
     else
     {
         <form asp-action="Hide" asp-route-id="@q.Id" asp-route-hidden="@(!p.IsHidden)" method="post">
-            <button type="submit" class="btn-ghost btn-sm-x">@(p.IsHidden ? "Show in my lists again" : "Hide from my lists")</button>
+            <button type="submit" class="btn btn-sm">@(p.IsHidden ? "Show in my lists again" : "Hide from my lists")</button>
         </form>
     }
-</section>
+</div>

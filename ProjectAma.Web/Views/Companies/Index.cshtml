@@ -4,28 +4,37 @@
 }
 
 <header class="page-head">
-    <div>
-        <h1 class="page-title">Companies</h1>
-        <p class="page-lead">Search a question to see who asks it, or open a company to see its questions.</p>
+    <div class="rise">
+        <h1 class="title">Companies</h1>
+        <p class="lead">Search a question to see who asks it, or open a company to see its questions.</p>
     </div>
 </header>
 
-<form method="get" class="filters section" role="search">
-    <input type="search" name="search" value="@Model.Search" placeholder="Two Sum" aria-label="Search a question by name" />
-    <button type="submit" class="btn-ghost">Search</button>
+<form method="get" class="filters" role="search">
+    <div class="filter-row">
+        <div class="search">
+            @Icons.Svg("search")
+            <input type="search" class="input" name="search" value="@Model.Search" placeholder="Two Sum" aria-label="Search a question by name" />
+        </div>
+        <button type="submit" class="btn">Search</button>
+    </div>
 </form>
 
 @if (!string.IsNullOrEmpty(Model.Search))
 {
-    <div class="frame mt-3">
-        <div class="frame-head">
-            <h2 class="frame-title">Questions matching “@Model.Search”</h2>
-            <span class="frame-meta">@Model.Matches.Count</span>
-        </div>
-        <div class="surface">
+    <section aria-labelledby="matchTitle">
+        <hr class="rule" />
+        <div class="block block-flush">
+            <div class="block-head">
+                <h2 class="h3" id="matchTitle">Questions matching “@Model.Search”</h2>
+                <span class="label">@Model.Matches.Count found</span>
+            </div>
             @if (Model.Matches.Count == 0)
             {
-                <p class="day-note">No question with company data matches.</p>
+                <div class="empty block-tight">
+                    @Icons.Svg("search")
+                    <p>No question with company data matches. Try a shorter part of its name.</p>
+                </div>
             }
             else
             {
@@ -37,7 +46,7 @@
                             <tr>
                                 <td><a class="q-title" asp-controller="Questions" asp-action="Details" asp-route-id="@match.Question.Id">@match.Question.Title</a></td>
                                 <td>
-                                    <span class="q-meta">
+                                    <span class="meta">
                                         @foreach (var company in match.Companies)
                                         {
                                             <a asp-action="Details" asp-route-id="@company.Id">@company.Name</a>
@@ -50,18 +59,21 @@
                 </table>
             }
         </div>
-    </div>
+    </section>
 }
 
-<div class="frame mt-3">
-    <div class="frame-head">
-        <h2 class="frame-title">All companies</h2>
-        <span class="frame-meta">@Model.Companies.Count</span>
+<section aria-labelledby="allTitle">
+    <hr class="rule" />
+    <div class="block block-flush">
+        <div class="block-head">
+            <h2 class="h2" id="allTitle">All companies</h2>
+            <span class="label">@Model.Companies.Count companies, with solved / all questions</span>
+        </div>
+        <div class="link-grid">
+            @foreach (var company in Model.Companies)
+            {
+                <a asp-action="Details" asp-route-id="@company.Id"><span>@company.Name</span><small>@company.Solved / @company.Total</small><i style="width:@(company.Total == 0 ? 0 : company.Solved * 100 / company.Total)%"></i></a>
+            }
+        </div>
     </div>
-    <div class="surface link-grid">
-        @foreach (var company in Model.Companies)
-        {
-            <a asp-action="Details" asp-route-id="@company.Id"><span>@company.Name</span><small>@company.Solved / @company.Total</small></a>
-        }
-    </div>
-</div>
+</section>

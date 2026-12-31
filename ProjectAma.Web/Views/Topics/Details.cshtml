@@ -5,92 +5,90 @@
 }
 
 <header class="page-head">
-    <div>
-        <h1 class="page-title">@Model.Topic.Name</h1>
-        <p class="page-lead">@solved of @Model.Rows.Count solved on your own.</p>
+    <div class="rise">
+        <a class="crumb" asp-action="Index">@Icons.Svg("arrow-left") All topics</a>
+        <h1 class="title">@Model.Topic.Name</h1>
+        <p class="lead">@solved of @Model.Rows.Count solved on your own.</p>
     </div>
-    <div class="d-flex gap-2">
-        <a class="btn-ghost" asp-action="Index">All topics</a>
-        @if (Model.Topic.OwnerId is not null && Model.Rows.Count + Model.Removed.Count == 0)
-        {
-            <form asp-action="Delete" asp-route-id="@Model.Topic.Id" method="post">
-                <button type="submit" class="btn-ghost is-danger">Delete topic</button>
-            </form>
-        }
-    </div>
+    @if (Model.Topic.OwnerId is not null && Model.Rows.Count + Model.Removed.Count == 0)
+    {
+        <form asp-action="Delete" asp-route-id="@Model.Topic.Id" method="post">
+            <button type="submit" class="btn btn-danger">@Icons.Svg("trash") Delete topic</button>
+        </form>
+    }
 </header>
 
-<section class="section">
-    <div class="frame">
-        <div class="surface">
-            <div class="q-list q-list-topic">
-                <div class="q-row q-row-head" aria-hidden="true">
-                    <span>Question</span>
-                    <span>Level</span>
-                    @foreach (var label in StageLabels.Topic)
+<hr class="rule" />
+@if (Model.Rows.Count == 0)
+{
+    <div class="empty block">
+        @Icons.Svg("layers")
+        <p>No questions here yet. Add one from the Questions page and choose this topic.</p>
+        <a class="btn btn-sm" asp-controller="Questions" asp-action="Add">Add question</a>
+    </div>
+}
+else
+{
+    <div class="q-list q-list-topic">
+        <div class="q-row q-row-head" aria-hidden="true">
+            <span>Question</span>
+            <span>Level</span>
+            @foreach (var label in StageLabels.Topic)
+            {
+                <span class="tick" title="@label.Name">@label.Short</span>
+            }
+        </div>
+        @foreach (var row in Model.Rows)
+        {
+            var q = row.Question;
+            <article class="q-row" data-question="@q.Id" id="q-@q.Id">
+                <div class="q-main">
+                    <a class="q-title" asp-controller="Questions" asp-action="Details" asp-route-id="@q.Id">@q.Title</a>
+                    @if (q.Url != "")
                     {
-                        <span class="tick" title="@label.Name">@label.Short</span>
+                        <span class="meta"><a href="@q.Url" target="_blank" rel="noopener">@WebExtensions.SiteName(q.Url)</a></span>
                     }
                 </div>
-                @if (Model.Rows.Count == 0)
+                <span class="q-level">@q.Difficulty</span>
+                @foreach (var label in StageLabels.Topic)
                 {
-                    <p class="day-note">No questions here yet. Add one from the Questions page and choose this topic.</p>
+                    <label class="tick" title="@label.Name">
+                        <input type="checkbox" data-stage="@((int)label.Stage)" data-url="@Url.Action("TopicStage", "Progress")"
+                               checked="@row.Mark.Stages.HasFlag(label.Stage)" aria-label="@label.Name: @q.Title" />
+                        <span class="tick-name" aria-hidden="true">@label.Short</span>
+                    </label>
                 }
-                @foreach (var row in Model.Rows)
-                {
-                    var q = row.Question;
-                    <article class="q-row" data-question="@q.Id" id="q-@q.Id">
-                        <div class="q-main">
-                            <a class="q-title" asp-controller="Questions" asp-action="Details" asp-route-id="@q.Id">@q.Title</a>
-                            @if (q.Url != "")
-                            {
-                                <span class="q-meta"><a href="@q.Url" target="_blank" rel="noopener">@WebExtensions.SiteName(q.Url)</a></span>
-                            }
-                        </div>
-                        <span class="q-level">@q.Difficulty</span>
-                        @foreach (var label in StageLabels.Topic)
-                        {
-                            <label class="tick" title="@label.Name">
-                                <input type="checkbox" data-stage="@((int)label.Stage)" data-url="@Url.Action("TopicStage", "Progress")"
-                                       checked="@row.Mark.Stages.HasFlag(label.Stage)" aria-label="@label.Name: @q.Title" />
-                                <span class="tick-name" aria-hidden="true">@label.Short</span>
-                            </label>
-                        }
-                        <details class="q-practice notes">
-                            <summary>@(row.Mark.Notes == "" ? "Add notes" : "Read notes")</summary>
-                            <form asp-action="Notes" asp-route-id="@q.Id" asp-route-topicId="@Model.Topic.Id" method="post" class="field">
-                                <textarea name="notes" rows="6" maxlength="20000" aria-label="Notes: @q.Title">@row.Mark.Notes</textarea>
-                                <span class="btn-row">
-                                    <button type="submit" class="btn-ghost btn-sm-x">Save notes</button>
-                                    <button type="submit" class="btn-ghost btn-sm-x" formaction="@Url.Action("Hide", new { id = q.Id, topicId = Model.Topic.Id, hidden = true })">Remove from this page</button>
-                                </span>
-                            </form>
-                        </details>
-                    </article>
-                }
-            </div>
-        </div>
+                <details class="q-practice fold">
+                    <summary>@(row.Mark.Notes == "" ? "Add notes" : "Read notes")</summary>
+                    <form asp-action="Notes" asp-route-id="@q.Id" asp-route-topicId="@Model.Topic.Id" method="post" class="field">
+                        <textarea name="notes" rows="6" maxlength="20000" aria-label="Notes: @q.Title">@row.Mark.Notes</textarea>
+                        <span class="row-gap">
+                            <button type="submit" class="btn btn-sm btn-primary">Save notes</button>
+                            <button type="submit" class="btn btn-sm btn-ghost" formaction="@Url.Action("Hide", new { id = q.Id, topicId = Model.Topic.Id, hidden = true })">Remove from this page</button>
+                        </span>
+                    </form>
+                </details>
+            </article>
+        }
     </div>
-</section>
+    <hr class="rule" />
+}
 
 @if (Model.Removed.Count > 0)
 {
-    <section class="section">
-        <div class="frame">
-            <div class="frame-head"><h2 class="frame-title">Removed</h2><span class="frame-meta">@Model.Removed.Count</span></div>
-            <div class="surface form-body">
-                <ul class="history">
-                    @foreach (var q in Model.Removed)
-                    {
-                        <li>
-                            <span>@q.Title</span>
-                            <form asp-action="Hide" asp-route-id="@q.Id" asp-route-topicId="@Model.Topic.Id" asp-route-hidden="false" method="post">
-                                <button type="submit" class="btn-ghost btn-sm-x">Restore</button>
-                            </form>
-                        </li>
-                    }
-                </ul>
-            </div>
-        </div>
+    <section class="block block-flush" aria-labelledby="removedTitle">
+        <div class="block-head"><h2 class="h2" id="removedTitle">Removed</h2><span class="label">@Model.Removed.Count</span></div>
+        <ul class="rows">
+            @foreach (var q in Model.Removed)
+            {
+                <li class="row row-2">
+                    <span>@q.Title</span>
+                    <form asp-action="Hide" asp-route-id="@q.Id" asp-route-topicId="@Model.Topic.Id" asp-route-hidden="false" method="post">
+                        <button type="submit" class="btn btn-sm">Restore</button>
+                    </form>
+                </li>
+            }
+        </ul>
+        <hr class="rule" />
     </section>
 }

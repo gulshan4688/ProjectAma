@@ -1,14 +1,8 @@
 @model DashboardViewModel
 @{
     ViewData["Title"] = Model.Dashboard is null ? "DSA practice for 90 days" : "Dashboard";
+    ViewData["Landing"] = Model.Dashboard is null;
 }
-
-<header class="page-head">
-    <div>
-        <h1 class="page-title">Just Do It</h1>
-        <p class="page-lead quote">1 DSA question a day keeps service companies away</p>
-    </div>
-</header>
 
 @if (Model.Dashboard is not null)
 {

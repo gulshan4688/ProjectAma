@@ -1,0 +1,14 @@
+@model Level
+@* The three levels as cards with a radio button. Used by Create account and Settings. *@
+<div class="cards cards-3">
+    @foreach (var level in Enum.GetValues<Level>())
+    {
+        <label class="card pick">
+            <span class="pick-head">
+                <input type="radio" class="dot" name="Level" value="@level" checked="@(Model == level)" />
+                @level.Title()
+            </span>
+            <span>@level.Description()</span>
+        </label>
+    }
+</div>

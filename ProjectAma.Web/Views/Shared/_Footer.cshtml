@@ -1,0 +1,47 @@
+@{
+    var loggedIn = User.Identity?.IsAuthenticated == true;
+}
+<footer class="footer">
+    <div class="footer-inner">
+        <hr class="rule" />
+        <div class="footer-top">
+            <div class="footer-mark">
+                @Icons.Mark
+                <p>A 90-day tracker for DSA practice, with a plan for beginners, interview preparation and pros.</p>
+            </div>
+            <div class="footer-lists">
+                @if (loggedIn)
+                {
+                    <nav aria-labelledby="footPractice">
+                        <h2 id="footPractice">Practice</h2>
+                        <a asp-controller="Plan" asp-action="Index" data-scramble>90-Day Plan</a>
+                        <a asp-controller="Questions" asp-action="Index" data-scramble>Questions</a>
+                        <a asp-controller="Revision" asp-action="Index" data-scramble>Revision</a>
+                    </nav>
+                    <nav aria-labelledby="footBrowse">
+                        <h2 id="footBrowse">Browse</h2>
+                        <a asp-controller="Companies" asp-action="Index" data-scramble>Companies</a>
+                        <a asp-controller="Topics" asp-action="Index" data-scramble>Topics</a>
+                        <a asp-controller="Settings" asp-action="Index" data-scramble>Settings</a>
+                    </nav>
+                }
+                else
+                {
+                    <nav aria-labelledby="footPlans">
+                        <h2 id="footPlans">Plans</h2>
+                        @foreach (var level in Enum.GetValues<Level>())
+                        {
+                            <a asp-controller="Home" asp-action="Index" asp-route-level="@level" asp-fragment="levels" data-scramble>@level.Title()</a>
+                        }
+                    </nav>
+                    <nav aria-labelledby="footAccount">
+                        <h2 id="footAccount">Account</h2>
+                        <a asp-controller="Account" asp-action="Login" data-scramble>Log in</a>
+                        <a asp-controller="Account" asp-action="Register" data-scramble>Create account</a>
+                    </nav>
+                }
+            </div>
+        </div>
+    </div>
+    <p class="wordmark" aria-hidden="true">day90</p>
+</footer>

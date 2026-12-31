@@ -1,64 +1,285 @@
 @model LevelPreview
+@inject IUserClock Clock
+@inject IAiCoach Coach
+@{
+    var schedule = new PlanSchedule(Clock.Today, Model.Level);
+    var maxDay = PlanSchedule.TotalDays;
 
-<section class="section" id="levels" aria-labelledby="levelTitle">
-    <h2 class="section-title mb-3" id="levelTitle">Where are you now?</h2>
-    <nav class="level-pick" aria-label="Level">
-        @foreach (var level in Enum.GetValues<Level>())
-        {
-            var isOpen = level == Model.Level;
-            <a asp-action="Index" asp-route-level="@level" asp-fragment="levels"
-               class="@(isOpen ? "is-active" : null)" aria-current="@(isOpen ? "true" : null)">
-                <strong>@level.Title()</strong>
-                <span>@level.Description()</span>
-            </a>
-        }
-    </nav>
+    // The marks of the dial: which topic and what kind of day each of the 90 days is.
+    var days = Enumerable.Range(1, maxDay).Select(d => new
+    {
+        Day = d,
+        Role = schedule.RoleOf(d),
+        Topic = Model.Stops.LastOrDefault(s => s.FirstDay <= d)?.Topic ?? Model.Stops[0].Topic
+    }).ToList();
+
+    var firstSolve = days.First(d => d.Role == DayRole.Solve);
+
+    var sections = new[] { ("top", "Start"), ("product", "Product"), ("levels", "Levels"), ("how", "How it works"), ("faq", "Questions") };
+
+    var answers = new[]
+    {
+        ("Do I need to know DSA already?", "No. “Just starting” begins with input, output, conditions and loops. Its practice questions come with examples and ready code in C++ and Java, and you only write one function."),
+        ("When does a question count as solved?", "When you tick “Solo”, which means you did it by yourself. “Saw” and “Once” are recorded too, and they plan the first revision, but they don't count as solved."),
+        ("What happens when I miss a day?", "Nothing is lost. The dashboard says how many questions you are behind the plan, and you can move any question to another day."),
+        ("Can I change my level later?", "Yes, in Settings. The new level brings its own plan, and your ticks and notes stay."),
+        ("Can I add my own questions?", "Yes. Add a title, a link, a topic and a difficulty. Only you see the questions you add."),
+        ("Can I take my data with me?", "Yes. Settings has a button that exports everything as one JSON file, and another that deletes your account with all its data.")
+    };
+}
+
+<div class="rays" aria-hidden="true"></div>
+
+<nav class="steps" aria-label="Sections">
+    @foreach (var (id, text) in sections)
+    {
+        <a href="#@id" data-spy="@id" aria-label="@text" title="@text"></a>
+    }
+</nav>
+
+<section class="hero" id="top" aria-labelledby="heroTitle">
+    <div class="rise">
+        <h1 class="display" id="heroTitle">Ninety days of DSA, already planned.</h1>
+        <p class="lead">Questions for every day, revision at the right time, and your progress in one place.</p>
+        <div class="row-gap">
+            <a class="btn btn-metal" asp-controller="Account" asp-action="Register" asp-route-level="@Model.Level">Start the plan @Icons.Svg("arrow-up-right")</a>
+            <a class="btn" href="#levels">See the levels</a>
+        </div>
+    </div>
+
+    @* The same information is in the roadmap below, as text. *@
+    <div class="dial" id="dial" aria-hidden="true">
+        <svg viewBox="-200 -200 400 400">
+            <circle r="198" />
+            <circle r="112" />
+            @foreach (var d in days)
+            {
+                var quiet = d.Role != DayRole.Solve;
+                <line x1="0" x2="0" y1="@(quiet ? -172 : -184)" y2="-140" transform="rotate(@((d.Day - 1) * 4))"
+                      class="@(quiet ? "is-quiet" : null) @(d == firstSolve ? "is-on" : null)" data-topic="@d.Topic"
+                      data-role="@(d.Role switch { DayRole.Fundamentals => "Fundamentals", DayRole.WeeklyRevision => "Revise the week", DayRole.FinalReview => "Final review", _ => $"Solve {Model.PerDay}" })"></line>
+            }
+        </svg>
+        <div class="dial-face">
+            <span class="label">Day</span>
+            <span class="dial-day" data-day>@firstSolve.Day</span>
+            <span class="dial-topic" data-topic>@firstSolve.Topic</span>
+            <span class="label" data-role>Solve @Model.PerDay</span>
+        </div>
+    </div>
+
+    <ul class="acc" data-accordion>
+        <li class="acc-row">
+            <button type="button" aria-expanded="false" aria-controls="acc1">Follow a plan, day by day</button>
+            <div class="acc-body" id="acc1"><p>Every solving day has its own questions, topic by topic, from easy to hard.</p></div>
+        </li>
+        <li class="acc-row is-open">
+            <button type="button" aria-expanded="true" aria-controls="acc2">See it again before you forget it</button>
+            <div class="acc-body" id="acc2"><p>Each question comes back after 1, 3, 7, 14 and 30 days. Forget one, and its gaps start again.</p></div>
+        </li>
+        <li class="acc-row">
+            <button type="button" aria-expanded="false" aria-controls="acc3">Watch the 90 days fill up</button>
+            <div class="acc-body" id="acc3"><p>Progress, pace, streak and targets are together on one page.</p></div>
+        </li>
+    </ul>
 </section>
 
-<section class="section" aria-labelledby="roadTitle">
-    <div class="section-head">
-        <h2 class="section-title" id="roadTitle">Your 90 days</h2>
-        <a class="btn-solid" asp-controller="Account" asp-action="Register" asp-route-level="@Model.Level">Start this plan</a>
-    </div>
-    <p>@Model.Total questions, @Model.PerDay on every solving day. Mondays prepare the week and Sundays revise it.</p>
+<section class="frame" id="product" aria-labelledby="productTitle">
+    <hr class="rule" />
+    <h2 class="statement" id="productTitle" data-morph>Know what to solve and revise today.</h2>
 
-    <div class="row g-4 mt-1">
-        <div class="col-12 col-lg-5">
-            <ol class="road">
-                @foreach (var stop in Model.Stops)
-                {
-                    <li>
-                        <span class="road-days">@(stop.FirstDay == stop.LastDay ? $"Day {stop.FirstDay}" : $"Days {stop.FirstDay} to {stop.LastDay}")</span>
-                        <span class="road-topic">@stop.Topic</span>
-                        <span class="road-count">@stop.Count</span>
-                    </li>
-                }
-            </ol>
-        </div>
-        <div class="col-12 col-lg-7">
-            <div class="frame">
-                <div class="frame-head"><h3 class="frame-title">The first questions</h3></div>
-                <div class="surface">
-                    @foreach (var q in Model.FirstDay)
-                    {
-                        <div class="first-q">
-                            @if (q.Url != "")
-                            {
-                                <a class="q-title" href="@q.Url" target="_blank" rel="noopener">@q.Title</a>
-                            }
-                            else
-                            {
-                                <span class="q-title">@q.Title</span>
-                            }
-                            <span class="q-meta"><span>@q.Topic.Name</span><span>@q.Difficulty</span></span>
-                            @if (q.Practice is not null)
-                            {
-                                <partial name="_Practice" model="q" />
-                            }
-                        </div>
-                    }
-                </div>
+    <div class="inset">
+        <div class="stage" data-reveal>
+            <div class="shot" data-tiles>
+                <img class="on-dark" src="~/img/dashboard-dark.webp" asp-append-version="true" width="1600" height="1000" loading="lazy" alt="The dashboard: questions solved, the day of the plan, revisions due, the streak and today's questions" />
+                <img class="on-light" src="~/img/dashboard-light.webp" asp-append-version="true" width="1600" height="1000" loading="lazy" alt="The dashboard: questions solved, the day of the plan, revisions due, the streak and today's questions" />
             </div>
         </div>
     </div>
+
+    <div class="block">
+        <div class="showcase">
+            <figure class="stage" data-reveal>
+                <div class="shot" data-tiles>
+                    <img class="on-dark" src="~/img/revision-dark.webp" asp-append-version="true" width="1200" height="900" loading="lazy" alt="The revision page with overdue questions and the buttons Revised and Forgot" />
+                    <img class="on-light" src="~/img/revision-light.webp" asp-append-version="true" width="1200" height="900" loading="lazy" alt="The revision page with overdue questions and the buttons Revised and Forgot" />
+                </div>
+            </figure>
+            <div class="card-muted brief" data-reveal style="--i:1">
+                <p>A solved question is easy to forget. The revision page collects the ones that are due, and you answer with one of two buttons.</p>
+
+                @* Only a try-out: site.js moves the mark, nothing is saved. *@
+                <div class="try" data-try>
+                    <div class="try-head">
+                        <strong>Two Sum</strong>
+                        <span class="label" data-try-text aria-live="polite">Back in 7 days</span>
+                    </div>
+                    <ol class="try-steps" aria-label="Days until the question comes back">
+                        @foreach (var gap in new[] { 1, 3, 7, 14, 30 })
+                        {
+                            <li class="@(gap < 7 ? "is-past" : gap == 7 ? "is-now" : null)" data-days="@gap">@gap</li>
+                        }
+                    </ol>
+                    <div class="row-gap">
+                        <button type="button" class="btn btn-sm" data-try-forgot>Forgot</button>
+                        <button type="button" class="btn btn-sm btn-primary" data-try-revised>Revised</button>
+                        <span class="label">Try it</span>
+                    </div>
+                </div>
+
+                <dl class="io">
+                    <dt>Revised</dt><dd>The gap grows, up to 30 days.</dd>
+                    <dt>Forgot</dt><dd>The gaps start again from the first one.</dd>
+                </dl>
+            </div>
+        </div>
+        <ul class="cards" style="margin-top:12px">
+            <li class="card-muted lifts" data-reveal>
+                @Icons.Svg("check", "icon-lead")
+                <h3 class="card-title">Five ticks, not one</h3>
+                <p>Saw, Once, Solo, Glance and Life record how well you know a question.</p>
+            </li>
+            <li class="card-muted lifts" data-reveal style="--i:1">
+                @Icons.Svg("building", "icon-lead")
+                <h3 class="card-title">Who asks it</h3>
+                <p>Open a company to see its questions, or search a question to see its companies.</p>
+            </li>
+            <li class="card-muted lifts" data-reveal style="--i:2">
+                @Icons.Svg("code", "icon-lead")
+                <h3 class="card-title">Code to start from</h3>
+                <p>The first practice questions have C++ and Java code with one empty function.</p>
+            </li>
+            @* Only promised when it is switched on for this server. *@
+            @if (Coach.IsEnabled)
+            {
+                <li class="card-muted lifts" data-reveal style="--i:3">
+                    @Icons.Svg("bulb", "icon-lead")
+                    <h3 class="card-title">A hint from Claude</h3>
+                    <p>Ask for a hint, an explanation or a review of your code, on the question's own page.</p>
+                </li>
+            }
+            else
+            {
+                <li class="card-muted lifts" data-reveal style="--i:3">
+                    @Icons.Svg("layers", "icon-lead")
+                    <h3 class="card-title">Notes by topic</h3>
+                    <p>Each topic page has its own ticks and notes, separate from the plan.</p>
+                </li>
+            }
+        </ul>
+    </div>
 </section>
+
+<section class="frame" id="levels" aria-labelledby="levelTitle">
+    <hr class="rule" />
+    <div class="block">
+        <div class="block-head"><h2 class="h2" id="levelTitle" data-morph>Choose your starting level</h2></div>
+        <nav class="cards cards-3" aria-label="Level">
+            @foreach (var level in Enum.GetValues<Level>())
+            {
+                var isOpen = level == Model.Level;
+                <a asp-action="Index" asp-route-level="@level" asp-fragment="levels"
+                   class="card pick lifts @(isOpen ? "is-active" : null)" aria-current="@(isOpen ? "true" : null)">
+                    <strong class="pick-head">@level.Title()</strong>
+                    <span>@level.Description()</span>
+                </a>
+            }
+        </nav>
+    </div>
+
+    <div class="block-head">
+        <div>
+            <h3 class="h2">@Model.Level.Title(): the 90 days</h3>
+            <p>@Model.Total questions, @Model.PerDay on every solving day.</p>
+        </div>
+        <a class="btn btn-primary" asp-controller="Account" asp-action="Register" asp-route-level="@Model.Level">Start this plan</a>
+    </div>
+
+    <div class="road-grid">
+        <ol class="road">
+            @foreach (var stop in Model.Stops)
+            {
+                <li>
+                    <span class="road-days">@(stop.FirstDay == stop.LastDay ? $"Day {stop.FirstDay}" : $"Days {stop.FirstDay} to {stop.LastDay}")</span>
+                    <span class="road-topic">@stop.Topic</span>
+                    <span class="road-count" title="@stop.Count questions">@stop.Count</span>
+                </li>
+            }
+        </ol>
+        <div class="rows"><div>
+            <h4 class="row row-stack label">The first questions</h4>
+            @foreach (var q in Model.FirstDay)
+            {
+                <div class="row row-stack">
+                    <div>
+                        @if (q.Url != "")
+                        {
+                            <a class="q-title" href="@q.Url" target="_blank" rel="noopener">@q.Title</a>
+                        }
+                        else
+                        {
+                            <span class="q-title">@q.Title</span>
+                        }
+                        <span class="meta"><span>@q.Topic.Name</span><span>@q.Difficulty</span></span>
+                    </div>
+                    @if (q.Practice is not null)
+                    {
+                        <partial name="_Practice" model="q" />
+                    }
+                </div>
+            }
+        </div></div>
+    </div>
+</section>
+
+<section class="frame" id="how" aria-labelledby="howTitle">
+    <hr class="rule" />
+    <div class="block block-flush">
+        <div class="block-head"><h2 class="h2" id="howTitle" data-morph>How a week works</h2></div>
+        <ol class="week-strip">
+            <li><span class="label">Mon</span><p><strong>Prepare</strong> A short list of what to read before the new topics.</p></li>
+            <li><span class="label">Tue to Sat</span><p><strong>Solve @Model.PerDay new questions a day</strong> Tick how well you knew each one. The first tick plans its first revision.</p></li>
+            <li><span class="label">Sun</span><p><strong>Recall</strong> Go through the week without looking at the code.</p></li>
+        </ol>
+    </div>
+    <div class="block">
+        <div class="pad" style="max-width:62ch">
+            <h3 class="h3">The gaps between revisions grow</h3>
+            <p style="margin-top:8px">These are the days until a question comes back. You can change them in Settings.</p>
+        </div>
+        <ol class="gaps">
+            <li style="left:0"><span class="visually-hidden">First tick</span></li>
+            <li style="left:3.33%">1<span> day</span></li>
+            <li style="left:10%">3<span> days</span></li>
+            <li style="left:23.33%">7<span> days</span></li>
+            <li style="left:46.66%">14<span> days</span></li>
+            <li style="left:100%">30<span> days</span></li>
+        </ol>
+    </div>
+</section>
+
+<section class="frame" id="faq" aria-labelledby="faqTitle">
+    <hr class="rule" />
+    <div class="block block-flush">
+        <div class="block-head"><h2 class="h2" id="faqTitle" data-morph>Common questions</h2></div>
+        <div class="faq" data-accordion="click">
+            @foreach (var ((question, answer), i) in answers.Select((a, i) => (a, i)))
+            {
+                <div class="acc-row @(i == 0 ? "is-open" : null)">
+                    <h3><button type="button" aria-expanded="@(i == 0 ? "true" : "false")" aria-controls="faq@(i)">@question @Icons.Svg("plus")</button></h3>
+                    <div class="acc-body" id="faq@(i)"><p>@answer</p></div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="frame" aria-labelledby="closingTitle">
+    <hr class="rule" />
+    <div class="closing">
+        <h2 id="closingTitle" data-morph>1 DSA question a day keeps service companies away</h2>
+        <a class="btn btn-arrow" asp-controller="Account" asp-action="Register" asp-route-level="@Model.Level">@Icons.Dots Start the plan</a>
+    </div>
+</section>
+
+<div class="edge-blur edge-blur-bottom" aria-hidden="true"><span></span><span></span><span></span></div>

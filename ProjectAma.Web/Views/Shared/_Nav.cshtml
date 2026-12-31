@@ -1,0 +1,87 @@
+@{
+    // Which controller is handling this request? Used to mark the active link.
+    var current = ViewContext.RouteData.Values["controller"]?.ToString();
+    var loggedIn = User.Identity?.IsAuthenticated == true;
+    var isLanding = ViewData["Landing"] is true;
+
+    // The pages of the app: text, controller, icon.
+    var pages = new[]
+    {
+        ("Dashboard", "Home", "house"), ("Plan", "Plan", "calendar"), ("Questions", "Questions", "list"),
+        ("Revision", "Revision", "revise"), ("Companies", "Companies", "building"), ("Topics", "Topics", "layers")
+    };
+
+    // A visitor sees the parts of the landing page: text, id of the section, icon.
+    var parts = new[]
+    {
+        ("Product", "product", "window"), ("Levels", "levels", "levels"), ("How it works", "how", "route"), ("Questions", "faq", "help")
+    };
+
+    var accountPage = current is "Settings" or "Import";
+}
+@* The floating bar. Icons open into labels; site.js moves the pill behind them.
+   On a phone the bar of the app sits at the bottom, with icons only. *@
+<header class="nav @(loggedIn ? null : "nav-guest")">
+    @* Only the name. The three lines of the logo look like a menu button here. *@
+    <a class="nav-mark glass" asp-controller="Home" asp-action="Index" asp-route-level="" aria-label="Day90, home">Day90</a>
+
+    <nav class="nav-bar glass" aria-label="Main">
+        <ul>
+            <li class="nav-pill" aria-hidden="true"></li>
+            @if (loggedIn)
+            {
+                foreach (var (text, controller, icon) in pages)
+                {
+                    <li>
+                        <a class="nav-item" asp-controller="@controller" asp-action="Index" aria-label="@text"
+                           aria-current="@(current == controller ? "page" : null)">
+                            @Icons.Svg(icon)
+                            <span class="nav-label"><span>@text</span></span>
+                        </a>
+                    </li>
+                }
+            }
+            else
+            {
+                foreach (var (text, id, icon) in parts)
+                {
+                    <li>
+                        <a class="nav-item" href="@(isLanding ? "" : Url.Content("~/"))#@id" data-spy="@id" aria-label="@text">
+                            @Icons.Svg(icon)
+                            <span class="nav-label"><span>@text</span></span>
+                        </a>
+                    </li>
+                }
+            }
+        </ul>
+    </nav>
+
+    <div class="nav-actions">
+        @if (loggedIn)
+        {
+            <details class="menu @(accountPage ? "is-current" : null)">
+                <summary class="round-btn glass" aria-label="Account menu">@Icons.Svg("user")</summary>
+                <div class="menu-panel glass">
+                    <p class="menu-name">Logged in as @User.Identity!.Name</p>
+                    <a asp-controller="Settings" asp-action="Index" aria-current="@(current == "Settings" ? "page" : null)">@Icons.Svg("sliders") Settings</a>
+                    <a asp-controller="Import" asp-action="Index" aria-current="@(current == "Import" ? "page" : null)">@Icons.Svg("upload") Import</a>
+                    <a asp-controller="Settings" asp-action="Password">@Icons.Svg("lock") Change password</a>
+                    @* A POST form, not a link: a link could log the user out from another site. *@
+                    <form asp-controller="Account" asp-action="Logout" method="post">
+                        <button type="submit">@Icons.Svg("log-out") Log out</button>
+                    </form>
+                </div>
+            </details>
+        }
+        else
+        {
+            <a class="btn glass nav-login" asp-controller="Account" asp-action="Login">Log in</a>
+            <a class="btn btn-arrow" asp-controller="Account" asp-action="Register">@Icons.Dots Start</a>
+        }
+
+        <button type="button" class="round-btn glass theme-btn" id="themeToggle" aria-label="Switch to light theme">
+            @Icons.Svg("sun", "icon-sun")
+            @Icons.Svg("moon", "icon-moon")
+        </button>
+    </div>
+</header>

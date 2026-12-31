@@ -1,6 +1,6 @@
 @inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
 @{
-    var title = $"{ViewData["Title"]} · Project AMA";
+    var title = $"{ViewData["Title"]} · Day90";
     var description = ViewData["Description"] as string
         ?? "A 90-day DSA plan for beginners, interview preparation and pros, with spaced revision and hints from Claude.";
 
@@ -8,15 +8,18 @@
     var section = ViewContext.RouteData.Values["controller"]?.ToString()?.ToLowerInvariant();
     var preview = section is "plan" or "questions" or "revision" or "companies" or "topics" or "settings" or "account" ? section : "home";
     var site = $"{Context.Request.Scheme}://{Context.Request.Host}";
+
+    var loggedIn = User.Identity?.IsAuthenticated == true;
+    var isLanding = ViewData["Landing"] is true; // the landing page draws its own frames
 }
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-bs-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>@title</title>
     <meta name="description" content="@description" />
-    <meta name="theme-color" content="#1a1a1a" />
+    <meta name="theme-color" content="#0a0a0a" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="@title" />
     <meta property="og:description" content="@description" />
@@ -25,59 +28,65 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:url" content="@(site)@Context.Request.Path" />
     <meta name="twitter:card" content="summary_large_image" />
-    @if (User.Identity?.IsAuthenticated == true)
+    @if (loggedIn)
     {
         @* site.js sends this token with every fetch call, so [ValidateAntiForgeryToken] accepts it. *@
         <meta name="csrf-token" content="@Antiforgery.GetAndStoreTokens(Context).RequestToken" />
     }
     <script>
-        // Apply the saved theme before the first paint, so the page never flashes.
-        try {
-            var t = localStorage.getItem('dsa-theme');
-            if (t === 'light' || t === 'dark') {
-                document.documentElement.dataset.theme = t;
-                document.documentElement.dataset.bsTheme = t;
-            }
-        } catch (e) { }
+        // Set the theme before the first paint, so the page never flashes:
+        // the saved choice, or on the first visit what the device asks for.
+        (function () {
+            var saved = null;
+            try { saved = localStorage.getItem('dsa-theme'); } catch (e) { }
+            var light = saved ? saved === 'light' : matchMedia('(prefers-color-scheme: light)').matches;
+            document.documentElement.dataset.theme = light ? 'light' : 'dark';
+            if (light) document.querySelector('meta[name="theme-color"]').content = '#fcfcfc';
+        })();
     </script>
+    @* Here and not in site.css: the browser reads it before the stylesheet has arrived, or the page change has no fade. *@
+    <style>@@view-transition { navigation: auto; }</style>
     <link rel="icon" href="~/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="~/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
-<body>
+<body class="@(loggedIn ? "has-bar" : null)">
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <partial name="_Topbar" />
+    <partial name="_Nav" />
 
-    <div class="shell">
-        <aside class="sidebar-rail d-none d-lg-block">
-            <partial name="_Sidebar" />
-        </aside>
-
-        <main class="content" id="main">
-            <partial name="_Message" />
+    <main class="page" id="main" tabindex="-1">
+        @if (isLanding)
+        {
             @RenderBody()
-        </main>
-    </div>
+        }
+        else
+        {
+            <div class="frame frame-page">
+                <partial name="_Message" />
+                @RenderBody()
+            </div>
+        }
+    </main>
 
-    @* Mobile menu: the same _Sidebar partial, shown in a Bootstrap offcanvas drawer *@
+    <partial name="_Footer" />
 
-    <div class="offcanvas offcanvas-start nav-drawer" tabindex="-1" id="navDrawer" aria-labelledby="navDrawerLabel">
-        <div class="offcanvas-header">
-            <span class="brand" id="navDrawerLabel">Project AMA</span>
-            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close menu"></button>
-        </div>
-        <div class="offcanvas-body">
-            <partial name="_Sidebar" />
-        </div>
-    </div>
+    <div class="edge-blur" aria-hidden="true"><span></span><span></span><span></span></div>
 
     @* site.js writes short messages here, for example when a tick could not be saved. *@
-    <div class="toast-line" id="toast" role="status" aria-live="polite"></div>
+    <div class="toast-line glass" id="toast" role="status" aria-live="polite"></div>
+
+    @* The question before something is deleted. site.js fills in the text from data-confirm. *@
+    <dialog class="dialog" id="confirmDialog" aria-labelledby="confirmTitle">
+        <h2 class="h3" id="confirmTitle">Are you sure?</h2>
+        <p data-text></p>
+        <form method="dialog" class="row-gap">
+            <button class="btn btn-danger" value="yes">Yes, delete</button>
+            <button class="btn btn-ghost" value="no" autofocus>Cancel</button>
+        </form>
+    </dialog>
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/lib/gsap/gsap.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     <script src="~/js/motion.js" asp-append-version="true"></script>

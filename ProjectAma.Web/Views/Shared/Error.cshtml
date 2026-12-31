@@ -4,16 +4,13 @@
 }
 
 <header class="page-head">
-    <div>
-        <h1 class="page-title">Something went wrong</h1>
-        <p class="page-lead">The page could not be shown. Go back and try again.</p>
+    <div class="rise">
+        <h1 class="title">Something went wrong</h1>
+        <p class="lead">The page could not be shown. Go back and try again.</p>
+        @if (Model.ShowRequestId)
+        {
+            <p class="meta meta-lg"><span>Request ID</span> <code class="code-inline">@Model.RequestId</code></p>
+        }
     </div>
-    <a class="btn-ghost" asp-controller="Home" asp-action="Index">Dashboard</a>
+    <a class="btn btn-metal" asp-controller="Home" asp-action="Index">Back to the start @Icons.Svg("arrow-up-right")</a>
 </header>
-
-@if (Model.ShowRequestId)
-{
-    <p class="mt-4 mb-0">
-        <span class="text-dim">Request ID</span> <code class="code-inline">@Model.RequestId</code>
-    </p>
-}

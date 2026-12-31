@@ -4,17 +4,13 @@
 }
 
 <header class="page-head">
-    <div>
-        <h1 class="page-title">@Model.Company.Name</h1>
-        <p class="page-lead">@Model.Rows.Count(r => r.Progress.IsSolved) of @Model.Rows.Count questions solved.</p>
+    <div class="rise">
+        <a class="crumb" asp-action="Index">@Icons.Svg("arrow-left") All companies</a>
+        <h1 class="title">@Model.Company.Name</h1>
+        <p class="lead">@Model.Rows.Count(r => r.Progress.IsSolved) of @Model.Rows.Count questions solved.</p>
     </div>
-    <a class="btn-ghost" asp-action="Index">All companies</a>
 </header>
 
-<section class="section">
-    <div class="frame">
-        <div class="surface">
-            <partial name="_QuestionList" model="Model.Rows" />
-        </div>
-    </div>
-</section>
+<hr class="rule" />
+<partial name="_QuestionList" model="Model.Rows" />
+<hr class="rule" />

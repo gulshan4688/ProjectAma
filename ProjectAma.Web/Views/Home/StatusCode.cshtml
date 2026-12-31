@@ -3,14 +3,18 @@
     ViewData["Title"] = Model == 404 ? "Page not found" : "Error";
 }
 
+<div class="pad rise">
+    <p class="big-code" aria-hidden="true" data-scramble-in>@Model</p>
+</div>
+<div class="block-tight"><hr class="rule" /></div>
 <header class="page-head">
     <div>
-        <h1 class="page-title">@(Model == 404 ? "Page not found" : "That didn't work")</h1>
-        <p class="page-lead">
+        <h1 class="title">@(Model == 404 ? "Page not found" : "That didn't work")</h1>
+        <p class="lead">
             @(Model == 404
                 ? "This page doesn't exist, or it belongs to another account."
                 : $"The server answered with status {Model}. Go back and try again.")
         </p>
     </div>
-    <a class="btn-ghost" asp-controller="Home" asp-action="Index">Dashboard</a>
+    <a class="btn btn-metal" asp-controller="Home" asp-action="Index">Back to the start @Icons.Svg("arrow-up-right")</a>
 </header>

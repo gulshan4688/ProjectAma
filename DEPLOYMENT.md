@@ -61,6 +61,15 @@ the `publish` folder, and choose the zip in the web app under **Deployment Cente
 The first start creates all tables and adds the 916 questions. Later versions apply their new migrations the same
 way. To run migrations yourself instead, set `Database__PrepareOnStartup` to `false`.
 
+### Publish by itself after a push
+
+Every push to `development` goes live once all tests have passed. The file
+`.github/workflows/development_projectama-4688.yml` does that, and the **Actions** tab on GitHub shows how far it is.
+
+Azure made the file and the connection: web app > **Deployment Center > Settings**, source **GitHub**, this repository,
+branch `development`, authentication type **User-assigned identity**. No password is stored.
+The test step was added by hand. If you save the Deployment Center again, check that it is still there.
+
 ## 5. Check it
 
 1. Open `/health`. It answers `Healthy` when the site can reach the database.

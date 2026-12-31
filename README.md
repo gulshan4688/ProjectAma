@@ -1,4 +1,6 @@
-# Project AMA
+# Day90
+
+The code name of the project is ProjectAma.
 
 A 90-day tracker for DSA interview preparation, built with ASP.NET Core MVC.
 
@@ -20,7 +22,7 @@ spaced repetition, and asks Claude for a hint, an explanation or a code review.
 ## Built with
 
 .NET 10, ASP.NET Core MVC, EF Core with SQL Server, ASP.NET Core Identity, the Anthropic C# SDK,
-Bootstrap 5, GSAP, xUnit.
+own CSS and JavaScript, GSAP, jQuery validation, xUnit.
 
 | Project | What it holds |
 |---|---|
@@ -44,6 +46,20 @@ To switch on "Ask Claude", store an API key outside the code:
 ```powershell
 dotnet user-secrets set "Claude:ApiKey" "<your key>" --project ProjectAma.Web
 ```
+
+## Design
+
+All colours, sizes and motion are variables at the top of `ProjectAma.Web/wwwroot/css/site.css`, with the house rules
+above them. The shared parts:
+
+| Part | Where |
+|---|---|
+| Floating navigation, theme button, account menu | `Views/Shared/_Nav.cshtml` |
+| Footer, level cards, question list, practice code | `Views/Shared/_Footer`, `_LevelPicker`, `_QuestionList`, `_Practice` |
+| Icons (Lucide, ISC licence) | `Services/Icons.cs` |
+| Theme, navigation, ticks, dialog | `wwwroot/js/site.js` |
+| Animations | `wwwroot/js/motion.js` |
+| Product pictures on the landing page, dark and light | `wwwroot/img` |
 
 ## Test it
 

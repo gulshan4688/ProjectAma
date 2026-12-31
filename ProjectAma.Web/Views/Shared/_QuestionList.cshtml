@@ -24,7 +24,7 @@
             <div class="q-main">
                 <a class="q-title" asp-controller="Questions" asp-action="Details" asp-route-id="@q.Id">@q.Title</a>
                 <span class="tag" data-solved hidden="@(!row.Progress.IsSolved)">Solved</span>
-                <span class="q-meta">
+                <span class="meta">
                     <span>@q.Topic.Name</span>
                     @if (q.Url != "")
                     {
